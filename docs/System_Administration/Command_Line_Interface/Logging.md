@@ -13,13 +13,16 @@ activity and help with troubleshooting issues.
 System logs are stored in the `/var/log` directory. The `osadmin` user has
 access to these subdirectories:
 
-| Files                   | Description                                                                                                             |
-|-------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| `/var/log/syslog*`      | All service and system logs, contains additional logs from components called by <br> the `worker` and `tasker` services |
-| `/var/log/postgresql/*` | PostgreSQL-related logs                                                                                                 |
-| `/var/log/nginx/*`      | NGINX-related logs                                                                                                      |
-| `/var/log/redis/*`      | Redis-related logs                                                                                                      |
-| `/var/log/rabbitmq/*`   | RabbitMQ-related logs                                                                                                   |
+| Files                                            | Description                                                                                                             |
+|--------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| `/var/log/syslog*`                               | All service and system logs, contains additional logs from components called by <br> the `worker` and `tasker` services |
+| `/var/log/postgresql/*`                          | PostgreSQL-related logs                                                                                                 |
+| `/var/log/nginx/*`                               | NGINX-related logs                                                                                                      |
+| `/var/log/redis/*`                               | Redis-related logs                                                                                                      |
+| `/var/log/rabbitmq/*`                            | RabbitMQ-related logs                                                                                                   |
+| `/var/log/ipf/ipf-tshoot-collect-discovery/*`    | Parsed discovery logs, one file per loaded snapshot (`ipf-tshoot-collect`, daily)                                       |
+| `/var/log/ipf/ipf-tshoot-collect-syslogworker/*` | Configuration management (syslogworker) profile of the last 7 days (`ipf-tshoot-collect`, daily)                        |
+| `/var/log/ipf/ipf-tshoot-collect-api/*`          | API usage report: requests per user and endpoint, logins (`ipf-tshoot-api-usage`, daily)                                |
 
 ## Service Logs
 
