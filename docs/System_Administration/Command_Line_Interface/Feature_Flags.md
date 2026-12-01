@@ -442,6 +442,22 @@ sudo systemctl restart ipf-appliance
 
 Without this flag, IP Fabric does not send the Avocent version command during discovery. Discovery does not identify or discover ACS devices.
 
+### Cisco MDS Discovery
+
+Since `8.3`, you can discover Cisco MDS switches. Add the following line to the `global` environment file `/etc/default/ipf-appliance-local`:
+
+```
+ENABLE_DISCOVERY_DEVICES_CISCO_MDS=true
+```
+
+After updating the environment file, run the following command to restart IP Fabric:
+
+```
+sudo systemctl restart ipf-appliance
+```
+
+Without this flag, discovery rejects a Cisco MDS as an unsupported device (`Unsupported Cisco NX-OS device! (MDS)`), as in earlier versions.
+
 ## Deprecated Feature Flags
 
 ### ACI `fvTenant` API Endpoint (Removed in `7.5`)
