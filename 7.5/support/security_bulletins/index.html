@@ -13655,10 +13655,10 @@ the nginx files, leading to the issue recurring.</p>
 <ol>
 <li>
 <p>Connect to the IP Fabric VM via SSH and check which files contain <code>http2</code>:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>grep<span class="w"> </span><span class="s2">&quot;http2&quot;</span><span class="w"> </span>/etc/nginx/sites-enabled/*
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>grep<span class="w"> </span><span class="s2">"http2"</span><span class="w"> </span>/etc/nginx/sites-enabled/*
 </code></pre></div>
 <p>The output should look like this:</p>
-<div class="highlight"><pre><span></span><code>osadmin@ipfabric-632:~$<span class="w"> </span>sudo<span class="w"> </span>grep<span class="w"> </span><span class="s2">&quot;http2&quot;</span><span class="w"> </span>/etc/nginx/sites-enabled/*
+<div class="highlight"><pre><span></span><code>osadmin@ipfabric-632:~$<span class="w"> </span>sudo<span class="w"> </span>grep<span class="w"> </span><span class="s2">"http2"</span><span class="w"> </span>/etc/nginx/sites-enabled/*
 /etc/nginx/sites-enabled/ipf-frontend:<span class="w">    </span>listen<span class="w"> </span><span class="m">443</span><span class="w"> </span>ssl<span class="w"> </span>http2<span class="p">;</span>
 /etc/nginx/sites-enabled/ipf-nimpee-update:<span class="w"> </span>listen<span class="w"> </span><span class="m">8443</span><span class="w"> </span>ssl<span class="w"> </span>http2<span class="p">;</span>
 </code></pre></div>
@@ -13666,12 +13666,12 @@ the nginx files, leading to the issue recurring.</p>
 <li>
 <p>Edit each file to remove the <code>http2</code> string. You can either do this manually
    or use the following command:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;s/ http2//&#39;</span><span class="w"> </span>/etc/nginx/sites-enabled/*
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/ http2//'</span><span class="w"> </span>/etc/nginx/sites-enabled/*
 </code></pre></div>
 </li>
 <li>
 <p>Verify that <code>http2</code> has been removed by running the <code>grep</code> command:</p>
-<div class="highlight"><pre><span></span><code>osadmin@ipfabric-632:~$<span class="w"> </span>sudo<span class="w"> </span>grep<span class="w"> </span><span class="s2">&quot;443&quot;</span><span class="w"> </span>/etc/nginx/sites-enabled/*
+<div class="highlight"><pre><span></span><code>osadmin@ipfabric-632:~$<span class="w"> </span>sudo<span class="w"> </span>grep<span class="w"> </span><span class="s2">"443"</span><span class="w"> </span>/etc/nginx/sites-enabled/*
 /etc/nginx/sites-enabled/ipf-frontend:<span class="w">    </span>listen<span class="w"> </span><span class="m">443</span><span class="w"> </span>ssl<span class="p">;</span>
 /etc/nginx/sites-enabled/ipf-nimpee-update:<span class="w"> </span>listen<span class="w"> </span><span class="m">8443</span><span class="w"> </span>ssl<span class="p">;</span>
 </code></pre></div>

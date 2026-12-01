@@ -13961,35 +13961,35 @@ assign them permissions.</p>
 <h4 id="testing-ldap">Testing LDAP</h4>
 <p>Use the following command to test LDAP connectivity:</p>
 <div class="highlight"><pre><span></span><code>ldapsearch<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-W<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;ldap://your-ldap-server:389&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-D<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$LDAP_BIND_DN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-b<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$LDAP_SEARCH_BASE</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-W<span class="w"> </span>-H<span class="w"> </span><span class="s2">"ldap://your-ldap-server:389"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-D<span class="w"> </span><span class="s2">"</span><span class="nv">$LDAP_BIND_DN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-b<span class="w"> </span><span class="s2">"</span><span class="nv">$LDAP_SEARCH_BASE</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-s<span class="w"> </span>sub
 </code></pre></div>
 <p>You will be prompted to enter the bind password interactively. This command returns all records from the specified search base.</p>
 <h5 id="user-specific-filtering">User-Specific Filtering</h5>
 <p>To filter results for a specific user, use attributes such as <code>sAMAccountName</code>:</p>
 <div class="highlight"><pre><span></span><code>ldapsearch<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-W<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;ldap://your-ldap-server:389&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-D<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$LDAP_BIND_DN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-b<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$LDAP_SEARCH_BASE</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-s<span class="w"> </span>sub<span class="w"> </span><span class="nv">sAMAccountName</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$USERNAME</span><span class="s2">&quot;</span>
+<span class="w">  </span>-W<span class="w"> </span>-H<span class="w"> </span><span class="s2">"ldap://your-ldap-server:389"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-D<span class="w"> </span><span class="s2">"</span><span class="nv">$LDAP_BIND_DN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-b<span class="w"> </span><span class="s2">"</span><span class="nv">$LDAP_SEARCH_BASE</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-s<span class="w"> </span>sub<span class="w"> </span><span class="nv">sAMAccountName</span><span class="o">=</span><span class="s2">"</span><span class="nv">$USERNAME</span><span class="s2">"</span>
 </code></pre></div>
 <p>You can also use other attributes for filtering, such as <code>userPrincipalName=$USERNAME</code> or <code>uid=$USERNAME</code>.</p>
 <h5 id="nested-group-membership-search">Nested Group Membership Search</h5>
 <p>To display all members of a specific nested group, use:</p>
 <div class="highlight"><pre><span></span><code>ldapsearch<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-W<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;ldap://your-ldap-server:389&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-D<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$LDAP_BIND_DN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-b<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$LDAP_SEARCH_BASE</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-s<span class="w"> </span>sub<span class="w"> </span>member:1.2.840.113556.1.4.1941:<span class="o">=</span><span class="s2">&quot;</span><span class="nv">$NESTED_GROUP_PATH_OR_USER_PATH</span><span class="s2">&quot;</span>
+<span class="w">  </span>-W<span class="w"> </span>-H<span class="w"> </span><span class="s2">"ldap://your-ldap-server:389"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-D<span class="w"> </span><span class="s2">"</span><span class="nv">$LDAP_BIND_DN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-b<span class="w"> </span><span class="s2">"</span><span class="nv">$LDAP_SEARCH_BASE</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-s<span class="w"> </span>sub<span class="w"> </span>member:1.2.840.113556.1.4.1941:<span class="o">=</span><span class="s2">"</span><span class="nv">$NESTED_GROUP_PATH_OR_USER_PATH</span><span class="s2">"</span>
 </code></pre></div>
 <h4 id="testing-ldaps">Testing LDAPS</h4>
 <p>Use the following command to test LDAPS. Note that this example disables SSL certificate verification:</p>
 <div class="highlight"><span class="filename">Basic Bind as Search DN (Insecure)</span><pre><span></span><code><span class="nv">LDAPTLS_REQCERT</span><span class="o">=</span>never<span class="w"> </span>ldapsearch<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-W<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;ldaps://your-ldap-server:636&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-D<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$LDAP_BIND_DN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-b<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$LDAP_SEARCH_BASE</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-W<span class="w"> </span>-H<span class="w"> </span><span class="s2">"ldaps://your-ldap-server:636"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-D<span class="w"> </span><span class="s2">"</span><span class="nv">$LDAP_BIND_DN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-b<span class="w"> </span><span class="s2">"</span><span class="nv">$LDAP_SEARCH_BASE</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-s<span class="w"> </span>sub
 </code></pre></div>
 <div class="admonition warning">
@@ -14004,7 +14004,7 @@ assign them permissions.</p>
 </code></pre></div>
 <div class="admonition example">
 <p class="admonition-title">Example Log Entry</p>
-<div class="highlight"><pre><span></span><code>Aug 27 08:26:19 warn : {&quot;contextMessage&quot;:&quot;LDAP error&quot;, ... &quot;message&quot;:&quot;80090308: LdapErr: DSID-0C090439, comment: AcceptSecurityContext error, data 52e, v4563\u0000&quot;, ... }
+<div class="highlight"><pre><span></span><code>Aug 27 08:26:19 warn : {"contextMessage":"LDAP error", ... "message":"80090308: LdapErr: DSID-0C090439, comment: AcceptSecurityContext error, data 52e, v4563\u0000", ... }
 </code></pre></div>
 <p>This message includes an LDAP error code (e.g., <code>data 52e</code>).</p>
 </div>

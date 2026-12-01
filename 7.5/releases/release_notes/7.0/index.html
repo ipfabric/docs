@@ -14013,12 +14013,12 @@ MD5 (ipfabric-7-0-15+0.vhdx.zst) = 55f56971c0d1c4a9cc1b9ab54b43e1d3
 <p>In order to collect AWS Network Load Balancers, respective IAM policy has to be updated. You can download the new policy <a href="../../../IP_Fabric_Settings/Discovery_and_Snapshots/Discovery_Settings/Vendors_API/aws/IAM-policy-IPF_7.0.json">here</a>.
 The only difference from the previous policy is a new statement allowing all <code>Describe*</code> API endpoints in the <code>elasticloadbalancing</code> service:
 <div class="highlight"><pre><span></span><code>{
-  &quot;Sid&quot;: &quot;IPFabricElasticLoadBalancing&quot;,
-  &quot;Effect&quot;: &quot;Allow&quot;,
-  &quot;Action&quot;: [
-      &quot;elasticloadbalancing:Describe*&quot;
+  "Sid": "IPFabricElasticLoadBalancing",
+  "Effect": "Allow",
+  "Action": [
+      "elasticloadbalancing:Describe*"
   ],
-  &quot;Resource&quot;: &quot;*&quot;
+  "Resource": "*"
 }
 </code></pre></div></p>
 </div>
@@ -14031,7 +14031,7 @@ The only difference from the previous policy is a new statement allowing all <co
 <div class="highlight"><pre><span></span><code><span class="nt">staticClients</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ipfabric</span>
 <span class="w">    </span><span class="nt">redirectURIs</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;https://&lt;YOUR_IPF_INSTANCE_URL&gt;/api/oauth2/external/&lt;SSO_PROVIDER_NAME&gt;&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"https://&lt;YOUR_IPF_INSTANCE_URL&gt;/api/oauth2/external/&lt;SSO_PROVIDER_NAME&gt;"</span>
 </code></pre></div>
 <p>For more information, please refer to the <a href="../../../IP_Fabric_Settings/administration/sso/#static-clients">SSO documentation</a>. If you would like assistance, please contact your Solution Architect or Support Team.</p>
 <h3 id="new-upgrade-process">New Upgrade Process</h3>

@@ -13510,13 +13510,13 @@ API call.</p>
 trigger a backup using the API. This was added to the SDK in version <code>6.0.0</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ipfabric</span><span class="w"> </span><span class="kn">import</span> <span class="n">IPFClient</span>
 
-<span class="n">ipf</span> <span class="o">=</span> <span class="n">IPFClient</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s1">&#39;&lt;FQDN&gt;&#39;</span><span class="p">,</span> <span class="n">auth</span><span class="o">=</span><span class="s1">&#39;&lt;TOKEN&gt;&#39;</span><span class="p">,</span> <span class="n">verify</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ipf</span> <span class="o">=</span> <span class="n">IPFClient</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s1">'&lt;FQDN&gt;'</span><span class="p">,</span> <span class="n">auth</span><span class="o">=</span><span class="s1">'&lt;TOKEN&gt;'</span><span class="p">,</span> <span class="n">verify</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># Trigger based on an IP address</span>
-<span class="n">status_code</span> <span class="o">=</span> <span class="n">ipf</span><span class="o">.</span><span class="n">trigger_backup</span><span class="p">(</span><span class="n">ip</span><span class="o">=</span><span class="s1">&#39;&lt;IP_OF_DEVICE_TO_BACKUP&gt;&#39;</span><span class="p">)</span>
+<span class="n">status_code</span> <span class="o">=</span> <span class="n">ipf</span><span class="o">.</span><span class="n">trigger_backup</span><span class="p">(</span><span class="n">ip</span><span class="o">=</span><span class="s1">'&lt;IP_OF_DEVICE_TO_BACKUP&gt;'</span><span class="p">)</span>
 
 <span class="c1"># Trigger based on an IP Fabric Unique Serial Number</span>
-<span class="n">status_code</span> <span class="o">=</span> <span class="n">ipf</span><span class="o">.</span><span class="n">trigger_backup</span><span class="p">(</span><span class="n">sn</span><span class="o">=</span><span class="s1">&#39;&lt;IPF_UNIQUE_SERIAL_NUMBER&gt;&#39;</span><span class="p">)</span>
+<span class="n">status_code</span> <span class="o">=</span> <span class="n">ipf</span><span class="o">.</span><span class="n">trigger_backup</span><span class="p">(</span><span class="n">sn</span><span class="o">=</span><span class="s1">'&lt;IPF_UNIQUE_SERIAL_NUMBER&gt;'</span><span class="p">)</span>
 
 <span class="c1"># Trigger directly on a device object</span>
 <span class="n">dev</span> <span class="o">=</span> <span class="n">ipf</span><span class="o">.</span><span class="n">devices</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -13541,39 +13541,39 @@ set these parameters:</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
 <span class="c1"># Set the FQDN and an API token of your IP Fabric installation</span>
-<span class="n">FQDN</span> <span class="o">=</span> <span class="s2">&quot;https://&lt;FQDN&gt;/&quot;</span>
-<span class="n">TOKEN</span> <span class="o">=</span> <span class="s2">&quot;&lt;TOKEN&gt;&quot;</span>
+<span class="n">FQDN</span> <span class="o">=</span> <span class="s2">"https://&lt;FQDN&gt;/"</span>
+<span class="n">TOKEN</span> <span class="o">=</span> <span class="s2">"&lt;TOKEN&gt;"</span>
 
 <span class="c1"># Set an IP address or IP Fabric Unique Serial Number (`sn`)</span>
-<span class="n">IP</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># &quot;10.0.0.1&quot;</span>
-<span class="n">SN</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># &quot;a24ff71&quot;</span>
+<span class="n">IP</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># "10.0.0.1"</span>
+<span class="n">SN</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># "a24ff71"</span>
 
-<span class="n">api_version</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">urljoin</span><span class="p">(</span><span class="n">FQDN</span><span class="p">,</span> <span class="s1">&#39;/api/version&#39;</span><span class="p">))</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s1">&#39;apiVersion&#39;</span><span class="p">]</span>
-<span class="n">url</span> <span class="o">=</span> <span class="n">urljoin</span><span class="p">(</span><span class="n">FQDN</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;/api/</span><span class="si">{</span><span class="n">api_version</span><span class="si">}</span><span class="s1">/discovery/trigger-config-backup&#39;</span><span class="p">)</span>
+<span class="n">api_version</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">urljoin</span><span class="p">(</span><span class="n">FQDN</span><span class="p">,</span> <span class="s1">'/api/version'</span><span class="p">))</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s1">'apiVersion'</span><span class="p">]</span>
+<span class="n">url</span> <span class="o">=</span> <span class="n">urljoin</span><span class="p">(</span><span class="n">FQDN</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'/api/</span><span class="si">{</span><span class="n">api_version</span><span class="si">}</span><span class="s1">/discovery/trigger-config-backup'</span><span class="p">)</span>
 
-<span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Content-Type&quot;</span><span class="p">:</span> <span class="s2">&quot;application/json&quot;</span><span class="p">,</span> <span class="s2">&quot;X-API-Token&quot;</span><span class="p">:</span> <span class="n">TOKEN</span><span class="p">}</span>
+<span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Content-Type"</span><span class="p">:</span> <span class="s2">"application/json"</span><span class="p">,</span> <span class="s2">"X-API-Token"</span><span class="p">:</span> <span class="n">TOKEN</span><span class="p">}</span>
 
 <span class="k">if</span> <span class="n">IP</span><span class="p">:</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;ip&quot;</span><span class="p">:</span> <span class="n">IP</span><span class="p">})</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">"ip"</span><span class="p">:</span> <span class="n">IP</span><span class="p">})</span>
     <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">)</span>
 <span class="k">if</span> <span class="n">SN</span><span class="p">:</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;sn&quot;</span><span class="p">:</span> <span class="n">SN</span><span class="p">})</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">"sn"</span><span class="p">:</span> <span class="n">SN</span><span class="p">})</span>
     <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="curl-from-linux-shell"><code>curl</code> From Linux Shell</h2>
 <p>To trigger a backup based on an IP address:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--location<span class="w"> </span>--request<span class="w"> </span>POST<span class="w"> </span><span class="s1">&#39;https://&lt;FQDN&gt;/api/&lt;API_VERSION&gt;/discovery/trigger-config-backup&#39;</span><span class="w"> </span><span class="se">\</span>
---header<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
---header<span class="w"> </span><span class="s1">&#39;X-API-Token: &lt;YOUR_API_TOKEN&gt;&#39;</span><span class="w"> </span><span class="se">\</span>
---data-raw<span class="w"> </span><span class="s1">&#39;{&quot;ip&quot;: &quot;&lt;IP_OF_DEVICE_TO_BACKUP&gt;&quot;}&#39;</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--location<span class="w"> </span>--request<span class="w"> </span>POST<span class="w"> </span><span class="s1">'https://&lt;FQDN&gt;/api/&lt;API_VERSION&gt;/discovery/trigger-config-backup'</span><span class="w"> </span><span class="se">\</span>
+--header<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+--header<span class="w"> </span><span class="s1">'X-API-Token: &lt;YOUR_API_TOKEN&gt;'</span><span class="w"> </span><span class="se">\</span>
+--data-raw<span class="w"> </span><span class="s1">'{"ip": "&lt;IP_OF_DEVICE_TO_BACKUP&gt;"}'</span>
 </code></pre></div>
 <p>To trigger a backup based on an IP Fabric Unique Serial Number (<code>sn</code>):</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--location<span class="w"> </span>--request<span class="w"> </span>POST<span class="w"> </span><span class="s1">&#39;https://&lt;FQDN&gt;/api/&lt;API_VERSION&gt;/discovery/trigger-config-backup&#39;</span><span class="w"> </span><span class="se">\</span>
---header<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
---header<span class="w"> </span><span class="s1">&#39;X-API-Token: &lt;YOUR_API_TOKEN&gt;&#39;</span><span class="w"> </span><span class="se">\</span>
---data-raw<span class="w"> </span><span class="s1">&#39;{&quot;sn&quot;: &quot;&lt;IPF_UNIQUE_SERIAL_NUMBER&gt;&quot;}&#39;</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--location<span class="w"> </span>--request<span class="w"> </span>POST<span class="w"> </span><span class="s1">'https://&lt;FQDN&gt;/api/&lt;API_VERSION&gt;/discovery/trigger-config-backup'</span><span class="w"> </span><span class="se">\</span>
+--header<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+--header<span class="w"> </span><span class="s1">'X-API-Token: &lt;YOUR_API_TOKEN&gt;'</span><span class="w"> </span><span class="se">\</span>
+--data-raw<span class="w"> </span><span class="s1">'{"sn": "&lt;IPF_UNIQUE_SERIAL_NUMBER&gt;"}'</span>
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>

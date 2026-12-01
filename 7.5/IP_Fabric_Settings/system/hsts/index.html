@@ -13428,30 +13428,30 @@
 <h1 id="enabling-http-strict-transport-security-hsts">Enabling HTTP Strict Transport Security (HSTS)</h1>
 <p>Open file <code>/etc/nginx/ipf-default/https.d/ipf-frontend.include</code> in your favorite text
 editor and add:</p>
-<div class="highlight"><pre><span></span><code>add_header Strict-Transport-Security &quot;max-age=31536000&quot; always;
+<div class="highlight"><pre><span></span><code>add_header Strict-Transport-Security "max-age=31536000" always;
 </code></pre></div>
 <p>To any location that contains <code>add_header</code> config option. Final file content should look like:
 <div class="highlight"><pre><span></span><code># ---- HTML: never cache if served from /opt/ipf-frontend/html/ ----
 location ~* \.html$ {
     root /opt/ipf-frontend/html/;
-    add_header Cache-Control &quot;no-cache, must-revalidate&quot;;
-    add_header Strict-Transport-Security &quot;max-age=31536000&quot; always;
+    add_header Cache-Control "no-cache, must-revalidate";
+    add_header Strict-Transport-Security "max-age=31536000" always;
 }
 
 # ---- Cache Non-HTML static files from /opt/ipf-frontend/html/ ----
 location ~* ^/(?:[^/]+|public/(?:.*/)?[^/]+)\.(?:js|css|png|jpg|jpeg|gif|ico|svg|woff2?)$ {
     root /opt/ipf-frontend/html/;
-    add_header Cache-Control &quot;public, max-age=31536000, immutable&quot;;
-    add_header Strict-Transport-Security &quot;max-age=31536000&quot; always;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    add_header Strict-Transport-Security "max-age=31536000" always;
 }
 
 # ---- SPA fallback for routes without an extension ----
 location / {
     include       /opt/ipf-frontend/nginx/frontend-headers;
-    add_header    X-Frame-Options &quot;DENY&quot;;
-    add_header    X-Content-Type-Options &quot;nosniff&quot;;
-    add_header    X-XSS-Protection &quot;1; mode=block&quot;;
-    add_header    Strict-Transport-Security &quot;max-age=31536000&quot; always;
+    add_header    X-Frame-Options "DENY";
+    add_header    X-Content-Type-Options "nosniff";
+    add_header    X-XSS-Protection "1; mode=block";
+    add_header    Strict-Transport-Security "max-age=31536000" always;
 
     root          /opt/ipf-frontend/html/;
     index         index.html;

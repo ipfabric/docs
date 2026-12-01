@@ -13390,18 +13390,18 @@ configuration management capability to be consumed outside the platform.</p>
 <li>
 <p>Send a <code>POST</code> to <code>/tables/management/configuration</code> with a request body like:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;columns&quot;</span><span class="p">:[</span><span class="s2">&quot;id&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;hash&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;hostname&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;lastChangeAt&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;lastCheckAt&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;reason&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;sn&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;status&quot;</span><span class="p">]</span>
+<span class="w">  </span><span class="nt">"columns"</span><span class="p">:[</span><span class="s2">"id"</span><span class="p">,</span><span class="w"> </span><span class="s2">"hash"</span><span class="p">,</span><span class="w"> </span><span class="s2">"hostname"</span><span class="p">,</span><span class="w"> </span><span class="s2">"lastChangeAt"</span><span class="p">,</span><span class="w"> </span><span class="s2">"lastCheckAt"</span><span class="p">,</span><span class="w"> </span><span class="s2">"reason"</span><span class="p">,</span><span class="w"> </span><span class="s2">"sn"</span><span class="p">,</span><span class="w"> </span><span class="s2">"status"</span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Of course, you can filter that list (for example, for devices containing
  <code>L36</code>) with a <code>key:value</code> pair:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">&quot;filters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;hostname&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;like&quot;</span><span class="p">,</span><span class="s2">&quot;L36&quot;</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><span class="nt">"filters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"hostname"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"like"</span><span class="p">,</span><span class="s2">"L36"</span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>or you can select the range of dates you are interested in:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">&quot;filters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;lastCheckAt&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;gte&quot;</span><span class="p">,</span><span class="err">XXXXXXXXXXXXXX</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><span class="nt">"filters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"lastCheckAt"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"gte"</span><span class="p">,</span><span class="err">XXXXXXXXXXXXXX</span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>where <code>XXXXXXXXXXXXXX</code> is the <a href="https://www.epoch101.com/">UNIX epoch time</a>

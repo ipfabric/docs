@@ -14296,31 +14296,31 @@ file needs to be created during the initial configuration, as it does not exist
 in the default image. It will also be persistent during upgrades and will not be
 changed. Below is a full example of the <code>api.json</code> config file:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;app&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://&lt;FQDN&gt;/api&quot;</span>
+<span class="w">  </span><span class="nt">"app"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://&lt;FQDN&gt;/api"</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;web&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://&lt;FQDN&gt;&quot;</span>
+<span class="w">  </span><span class="nt">"web"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://&lt;FQDN&gt;"</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;dex&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://&lt;FQDN&gt;/dex&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;providers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">"dex"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://&lt;FQDN&gt;/dex"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"providers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">      </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sso&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;clientId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ipfabric&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;clientSecret&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;RANDOM_SECRET&gt;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;roleAssignments&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sso"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"clientId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ipfabric"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"clientSecret"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;RANDOM_SECRET&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"roleAssignments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">          </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;groupName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;any&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;roleId&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">            </span><span class="nt">"groupName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"any"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"roleId"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">          </span><span class="p">},</span>
 <span class="w">          </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;groupName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;read-only-group-SSO&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;roleName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;read-only-role-IPF&quot;</span>
+<span class="w">            </span><span class="nt">"groupName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"read-only-group-SSO"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"roleName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"read-only-role-IPF"</span>
 <span class="w">          </span><span class="p">},</span>
 <span class="w">          </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;groupName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;admin-group-SSO&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;roleName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;admin&quot;</span>
+<span class="w">            </span><span class="nt">"groupName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin-group-SSO"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"roleName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span>
 <span class="w">          </span><span class="p">}</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">      </span><span class="p">}</span>
@@ -14332,15 +14332,15 @@ changed. Below is a full example of the <code>api.json</code> config file:</p>
 <summary>JSON Validation</summary>
 <p>The example below is a malformed JSON due to the comma after <code>app.url</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;app&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://demo.ipfabric.io/api&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"app"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://demo.ipfabric.io/api"</span><span class="p">,</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;web&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://demo.ipfabric.io&quot;</span>
+<span class="w">  </span><span class="nt">"web"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://demo.ipfabric.io"</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;dex&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://demo.ipfabric.io/dex&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;providers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">  </span><span class="nt">"dex"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://demo.ipfabric.io/dex"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"providers"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -14350,7 +14350,7 @@ searching through log files or <code>journalctl</code> output.</p>
 parse<span class="w"> </span>error:<span class="w"> </span>Expected<span class="w"> </span>another<span class="w"> </span>key-value<span class="w"> </span>pair<span class="w"> </span>at<span class="w"> </span>line<span class="w"> </span><span class="m">4</span>,<span class="w"> </span>column<span class="w"> </span><span class="m">3</span>
 </code></pre></div>
 <p>You can reformat and prettify the JSON file by running:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>jq<span class="w"> </span>&lt;<span class="w"> </span>/opt/ipf-api/conf.d/api.json<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>/opt/ipf-api/conf.d/api.json
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>jq<span class="w"> </span>&lt;<span class="w"> </span>/opt/ipf-api/conf.d/api.json<span class="k">)</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>/opt/ipf-api/conf.d/api.json
 </code></pre></div>
 </details>
 <h3 id="url-configuration">URL Configuration</h3>
@@ -14359,14 +14359,14 @@ with the FQDN of the IP Fabric system.</p>
 <p>The <code>dex.url</code> must match the <a href="#issuer"><code>ipf-dex.yaml</code></a> issuer URL.</p>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;app&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://demo.ipfabric.io/api&quot;</span>
+<span class="w">  </span><span class="nt">"app"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://demo.ipfabric.io/api"</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;web&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://demo.ipfabric.io&quot;</span>
+<span class="w">  </span><span class="nt">"web"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://demo.ipfabric.io"</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;dex&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://demo.ipfabric.io/dex&quot;</span>
+<span class="w">  </span><span class="nt">"dex"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://demo.ipfabric.io/dex"</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -14374,28 +14374,28 @@ with the FQDN of the IP Fabric system.</p>
 <p>The <code>providers</code> section must contain at least one SSO provider (which
 corresponds to <code>staticClient</code> in the Dex configuration).</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;dex&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;providers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">"dex"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"providers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">      </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sso&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;clientId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ipfabric&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;clientSecret&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;jqv-W_khLSwJdJMHCjhJefyu-QdeXq9kcz8sAfMrO1Q&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;roleAssignments&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sso"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"clientId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ipfabric"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"clientSecret"</span><span class="p">:</span><span class="w"> </span><span class="s2">"jqv-W_khLSwJdJMHCjhJefyu-QdeXq9kcz8sAfMrO1Q"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"roleAssignments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">          </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;groupName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;any&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;roleId&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">            </span><span class="nt">"groupName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"any"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"roleId"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">          </span><span class="p">},</span>
 <span class="w">          </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;groupName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;admin&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;roleId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;admin&quot;</span>
+<span class="w">            </span><span class="nt">"groupName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"roleId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span>
 <span class="w">          </span><span class="p">},</span>
 <span class="w">          </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;groupName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;read&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;roleId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2356575453&quot;</span>
+<span class="w">            </span><span class="nt">"groupName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"read"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"roleId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2356575453"</span>
 <span class="w">          </span><span class="p">},</span>
 <span class="w">          </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;groupName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;read-only-users&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;roleName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;read-only-users&quot;</span>
+<span class="w">            </span><span class="nt">"groupName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"read-only-users"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"roleName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"read-only-users"</span>
 <span class="w">          </span><span class="p">}</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">      </span><span class="p">}</span>
@@ -14431,7 +14431,7 @@ corresponds to <code>staticClient</code> in the Dex configuration).</p>
 <ul>
 <li>
 <p>Can be randomly created for instance using Python:</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import secrets; print(secrets.token_urlsafe())&quot;</span>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import secrets; print(secrets.token_urlsafe())"</span>
 </code></pre></div>
 </li>
 </ul>
@@ -14496,7 +14496,7 @@ separately.</p>
 <span class="nt">staticClients</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ipfabric</span>
 <span class="w">    </span><span class="nt">redirectURIs</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;https://&lt;FQDN&gt;/api/oauth2/external/&lt;API-DEX-PROVIDERS-NAME&gt;&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"https://&lt;FQDN&gt;/api/oauth2/external/&lt;API-DEX-PROVIDERS-NAME&gt;"</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">IP Fabric</span>
 <span class="w">    </span><span class="nt">secret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;RANDOM_SECRET&gt;</span>
 
@@ -14577,9 +14577,9 @@ which acts as a client to <code>dex</code>.</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ipfabric</span>
 <span class="w">    </span><span class="nt">redirectURIs</span><span class="p">:</span>
 <span class="w">      </span><span class="c1"># IPF version `&lt;7.0.0` URL can be set to `v&lt;Major&gt;` only</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;https://demo.ipfabric.io/api/v6/auth/external/sso&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"https://demo.ipfabric.io/api/v6/auth/external/sso"</span>
 <span class="w">      </span><span class="c1"># IPF version `&gt;=7.0.0` URL can be set without a version of the application</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;https://demo.ipfabric.io/api/oauth2/external/sso&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"https://demo.ipfabric.io/api/oauth2/external/sso"</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">IP Fabric</span>
 <span class="w">    </span><span class="nt">secret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">jqv-W_khLSwJdJMHCjhJefyu-QdeXq9kcz8sAfMrO1Q</span>
 </code></pre></div>
@@ -14821,7 +14821,7 @@ configuration options and potential caveats.</p>
 <span class="w">      </span><span class="nt">ssoURL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;SSO_URL&gt;</span>
 <span class="w">      </span><span class="nt">ssoIssuer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;SSO_ISSUER&gt;</span>
 <span class="w">      </span><span class="nt">redirectURI</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://&lt;FQDN&gt;/dex/callback</span>
-<span class="w">      </span><span class="nt">caData</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;LS0t</span><span class="nv"> </span><span class="s">...</span><span class="nv"> </span><span class="s">0tLS0tCg==&quot;</span>
+<span class="w">      </span><span class="nt">caData</span><span class="p">:</span><span class="w"> </span><span class="s">"LS0t</span><span class="nv"> </span><span class="s">...</span><span class="nv"> </span><span class="s">0tLS0tCg=="</span>
 <span class="w">      </span><span class="c1"># ca: /path/to/file</span>
 <span class="w">      </span><span class="nt">usernameAttr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
 <span class="w">      </span><span class="nt">emailAttr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">email</span>
@@ -14868,7 +14868,7 @@ configuration options and potential caveats.</p>
 <p>While the validity of the actual configuration is determined by Dex itself, it
 can be handy to verify parsing of the configuration YAML. You can use the
 following command to get a JSON representation of <code>/etc/ipf-dex.yaml</code>:</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;import sys, yaml, json; y=yaml.safe_load(sys.stdin.read()); print(json.dumps(y))&#39;</span><span class="w"> </span>&lt;<span class="w"> </span>/etc/ipf-dex.yaml<span class="w">  </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>.
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import sys, yaml, json; y=yaml.safe_load(sys.stdin.read()); print(json.dumps(y))'</span><span class="w"> </span>&lt;<span class="w"> </span>/etc/ipf-dex.yaml<span class="w">  </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>.
 </code></pre></div>
 <details class="example">
 <summary>Correct YAML</summary>
@@ -14885,16 +14885,16 @@ following command to get a JSON representation of <code>/etc/ipf-dex.yaml</code>
 </code></pre></div>
 <p>The output of the command will be:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;connectors&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">"connectors"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;microsoft&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sso_azure&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;config&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;scopes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">          </span><span class="s2">&quot;openid&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="s2">&quot;profile&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="s2">&quot;email&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="s2">&quot;groups&quot;</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"microsoft"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sso_azure"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"config"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"scopes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="s2">"openid"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"profile"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"email"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"groups"</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
@@ -14918,13 +14918,13 @@ following command to get a JSON representation of <code>/etc/ipf-dex.yaml</code>
 </code></pre></div>
 <p>The output of the command will be:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;connectors&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">"connectors"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;microsoft&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sso_azure&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;config&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;scopes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">          </span><span class="s2">&quot;openid - profile - email - groups&quot;</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"microsoft"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sso_azure"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"config"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"scopes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="s2">"openid - profile - email - groups"</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
@@ -14945,8 +14945,8 @@ the Dex service:</p>
 </code></pre></div>
 <h2 id="debugging-dex">Debugging Dex</h2>
 <p>Dex logs can be found in <code>/var/log/syslog</code>.</p>
-<div class="highlight"><span class="filename">Example successful login message</span><pre><span></span><code>~#<span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;connector_id=&#39;</span><span class="w"> </span>/var/log/syslog
-Oct<span class="w">  </span><span class="m">3</span><span class="w"> </span><span class="m">12</span>:30:37<span class="w"> </span>ipf-server<span class="w"> </span>dex<span class="o">[</span><span class="m">692</span><span class="o">]</span>:<span class="w"> </span><span class="nv">time</span><span class="o">=</span><span class="m">2024</span>-10-03T12:30:37.496Z<span class="w"> </span><span class="nv">level</span><span class="o">=</span>INFO<span class="w"> </span><span class="nv">msg</span><span class="o">=</span><span class="s2">&quot;login successful&quot;</span><span class="w"> </span><span class="nv">connector_id</span><span class="o">=</span>sso<span class="w"> </span><span class="nv">username</span><span class="o">=</span><span class="s2">&quot;IPF User&quot;</span><span class="w"> </span><span class="nv">preferred_username</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="w"> </span><span class="nv">email</span><span class="o">=</span>ipf.user@ipfabric.io<span class="w"> </span><span class="nv">groups</span><span class="o">=</span><span class="s2">&quot;[Everyone Solution Architecture]&quot;</span>
+<div class="highlight"><span class="filename">Example successful login message</span><pre><span></span><code>~#<span class="w"> </span>grep<span class="w"> </span><span class="s1">'connector_id='</span><span class="w"> </span>/var/log/syslog
+Oct<span class="w">  </span><span class="m">3</span><span class="w"> </span><span class="m">12</span>:30:37<span class="w"> </span>ipf-server<span class="w"> </span>dex<span class="o">[</span><span class="m">692</span><span class="o">]</span>:<span class="w"> </span><span class="nv">time</span><span class="o">=</span><span class="m">2024</span>-10-03T12:30:37.496Z<span class="w"> </span><span class="nv">level</span><span class="o">=</span>INFO<span class="w"> </span><span class="nv">msg</span><span class="o">=</span><span class="s2">"login successful"</span><span class="w"> </span><span class="nv">connector_id</span><span class="o">=</span>sso<span class="w"> </span><span class="nv">username</span><span class="o">=</span><span class="s2">"IPF User"</span><span class="w"> </span><span class="nv">preferred_username</span><span class="o">=</span><span class="s2">""</span><span class="w"> </span><span class="nv">email</span><span class="o">=</span>ipf.user@ipfabric.io<span class="w"> </span><span class="nv">groups</span><span class="o">=</span><span class="s2">"[Everyone Solution Architecture]"</span>
 </code></pre></div>
 <p>The groups attribute must be returned in order for IP Fabric to match the role assignment in the
 <code>/opt/ipf-api/conf.d/api.json</code> file. Please note that group names can have spaces like in the example above and that
@@ -14962,13 +14962,13 @@ names as the log messages can be difficult to read.</p>
 <span class="c"># Get your logged in User Account to search against</span>
 <span class="nv">$User</span> <span class="p">=</span> <span class="nb">Get-MgContext</span> <span class="p">|</span> <span class="nb">select </span><span class="n">Account</span> <span class="n">-ExpandProperty</span> <span class="n">Account</span>
 
-<span class="c"># If troubleshooting another user set &#39;$User&#39; with the email: $User = &quot;ipf.user@ipfabric.io&quot;</span>
+<span class="c"># If troubleshooting another user set '$User' with the email: $User = "ipf.user@ipfabric.io"</span>
 
 <span class="nv">$Groups</span> <span class="p">=</span> <span class="p">@()</span>
 <span class="c"># Get Groups based on your user account. </span>
 <span class="nb">Get-MgUserMemberOf</span> <span class="n">-UserId</span> <span class="nv">$User</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$Groups</span> <span class="p">+=</span> <span class="nb">Get-MgGroup</span> <span class="n">-GroupId</span> <span class="nv">$_</span><span class="p">.</span><span class="n">id</span> <span class="p">|</span> <span class="nb">select </span><span class="n">DisplayName</span> <span class="n">-ExpandProperty</span> <span class="n">DisplayName</span><span class="p">}</span>
 
-<span class="nb">Write-Output</span> <span class="s2">&quot; &quot;</span> <span class="s2">&quot;Groups for ${User}:&quot;</span> <span class="s2">&quot;---------------&quot;</span> <span class="nv">$Groups</span>
+<span class="nb">Write-Output</span> <span class="s2">" "</span> <span class="s2">"Groups for ${User}:"</span> <span class="s2">"---------------"</span> <span class="nv">$Groups</span>
 </code></pre></div>
 <p>If you run into any errors or issues, please try updating the modules and rerunning:</p>
 <p><code>Update-Module -Name Microsoft.Graph.Users, Microsoft.Graph.Authentication, Microsoft.Graph.Groups -Force</code></p>
@@ -14981,10 +14981,10 @@ Everyone
 <h3 id="role-assignments">Role Assignments</h3>
 <p>Assignment of a external Group to IP Fabric role is configured in the <code>/opt/ipf-api/conf.d/api.json</code> file.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;roleAssignments&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">"roleAssignments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;groupName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Solution Architecture&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;roleName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;admin&quot;</span>
+<span class="w">      </span><span class="nt">"groupName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Solution Architecture"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"roleName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
@@ -14992,10 +14992,10 @@ Everyone
 <p>If groups are not returned from the SSO provider the following configuration will allow any authenticated user to be
 mapped to the example <code>read-only</code> IP Fabric role.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;roleAssignments&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">"roleAssignments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;groupName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;any&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;roleName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;read-only&quot;</span>
+<span class="w">      </span><span class="nt">"groupName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"any"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"roleName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"read-only"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>

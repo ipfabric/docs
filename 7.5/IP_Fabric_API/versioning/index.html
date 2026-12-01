@@ -13680,8 +13680,8 @@ It contains an integer value and this header should be provided for any request.
 <div class="highlight"><pre><span></span><code><span class="c1"># Explicitly request version 1 of the /snapshots endpoint</span>
 curl<span class="w"> </span>--request<span class="w"> </span>GET<span class="w"> </span><span class="se">\</span>
 <span class="w">     </span>--url<span class="w"> </span>https://your_ipf_instance/api/snapshots<span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>--header<span class="w"> </span><span class="s2">&quot;Accept: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>--header<span class="w"> </span><span class="s2">&quot;X‑API‑Version: 1&quot;</span>
+<span class="w">     </span>--header<span class="w"> </span><span class="s2">"Accept: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>--header<span class="w"> </span><span class="s2">"X‑API‑Version: 1"</span>
 </code></pre></div>
 <p><strong>Default Behavior:</strong></p>
 <p>If the <code>X-API-Version</code> header is omitted, your request will automatically use the default version of the endpoint.</p>
@@ -13711,9 +13711,9 @@ We use <code>HTTP 410 Gone</code> consistently for all version-related errors to
 avoiding confusion with other statuses like <code>HTTP 404 Not Found</code> and <code>HTTP 406 Not Acceptable</code>.</p>
 <p>The error response body is a JSON object containing the latest supported version for that endpoint:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Unsupported API version requested.&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;release_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;7.5.0+1&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;api_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2&quot;</span>
+<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Unsupported API version requested."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"release_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7.5.0+1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"api_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2"</span>
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="deprecation-strategy">Deprecation Strategy</h2>

@@ -13697,11 +13697,11 @@ passing that into the <code>Authorization</code> header.</p>
 <li>Another form of long-lived static token / authentication details (secure
   storage is important).</li>
 </ul>
-<div class="highlight"><pre><span></span><code>osadmin@ipfabric:~$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">&quot;username:password&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64
+<div class="highlight"><pre><span></span><code>osadmin@ipfabric:~$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"username:password"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64
 <span class="nv">dXNlcm5hbWU6cGFzc3dvcmQ</span><span class="o">=</span>
-osadmin@ipfabric:~$<span class="w"> </span>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s1">&#39;https://demo3.ipfabric.io/api/v5.0/snapshots&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=&#39;</span>
+osadmin@ipfabric:~$<span class="w"> </span>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s1">'https://demo3.ipfabric.io/api/v5.0/snapshots'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ='</span>
 </code></pre></div>
 <h2 id="token-authentication">Token Authentication</h2>
 <p>Token authentication allows the exchange of username and password for a pair of
@@ -13784,9 +13784,9 @@ protection against XSS attacks.</p>
 <h4 id="login">Login</h4>
 <p>To log in and obtain an access token and a refresh token, see the <code>curl</code> example
 below:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-D<span class="w"> </span>-<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s1">&#39;https://demo3.ipfabric.io/api/v6.1/auth/login&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--data-raw<span class="w"> </span><span class="s1">&#39;{&quot;username&quot;:&quot;&lt;USERNAME&gt;&quot;,&quot;password&quot;:&quot;&lt;PASSWORD&gt;&quot;}&#39;</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-D<span class="w"> </span>-<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s1">'https://demo3.ipfabric.io/api/v6.1/auth/login'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--data-raw<span class="w"> </span><span class="s1">'{"username":"&lt;USERNAME&gt;","password":"&lt;PASSWORD&gt;"}'</span>
 </code></pre></div>
 <p>This returns an HTTP response with <code>accessToken</code> and <code>refreshToken</code> cookies:</p>
 <div class="highlight"><pre><span></span><code>set-cookie: accessToken=eyJhbGc....; Max-Age=1800; Path=/; Expires=Thu, 06 Jun 2024 12:17:09 GMT; HttpOnly; Secure; SameSite=Strict
@@ -13795,15 +13795,15 @@ set-cookie: refreshToken=w2PJG2hA.....12830361114; Max-Age=86400; Path=/api/auth
 <h4 id="using-accesstoken">Using <code>accessToken</code></h4>
 <p>The <code>accessToken</code> is then placed in the <code>Authorization</code> header as seen below.
 Please ensure it is formatted as <code>Authorization: Bearer &lt;ACCESS_TOKEN&gt;</code>.</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s1">&#39;https://demo3.ipfabric.io/api/v5.0/snapshots&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Authorization: Bearer eyJhbGc...&#39;</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s1">'https://demo3.ipfabric.io/api/v5.0/snapshots'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Authorization: Bearer eyJhbGc...'</span>
 </code></pre></div>
 <h4 id="using-refreshtoken">Using <code>refreshToken</code></h4>
 <p>To create a new <code>accessToken</code> from the <code>refreshToken</code>:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-D<span class="w"> </span>-<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s1">&#39;https://demo3.ipfabric.io/api/auth/token&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--data-raw<span class="w"> </span><span class="s1">&#39;{&quot;refreshToken&quot;:&quot;YvnTNW...&quot;}&#39;</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-D<span class="w"> </span>-<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s1">'https://demo3.ipfabric.io/api/auth/token'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--data-raw<span class="w"> </span><span class="s1">'{"refreshToken":"YvnTNW..."}'</span>
 </code></pre></div>
 <p>which then returns a new <code>accessToken</code> to use in subsequent calls and a new
 <code>refreshToken</code> to use for requesting the next <code>accessToken</code>:</p>
@@ -13814,16 +13814,16 @@ set-cookie: refreshToken=w2PJG2hA.....12830361114; Max-Age=86400; Path=/api/auth
 specified API version: <code>&lt;API_VERSION&gt;/auth/token</code>. Use <code>auth/token</code> instead.</p>
 <h4 id="logout">Logout</h4>
 <p>To log out of IP Fabric:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s1">&#39;https://demo3.ipfabric.io/api/v5.0/auth/logout&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Authorization: Bearer eyJhbGc...&#39;</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s1">'https://demo3.ipfabric.io/api/v5.0/auth/logout'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Authorization: Bearer eyJhbGc...'</span>
 </code></pre></div>
 <h3 id="token-errors">Token Errors</h3>
 <p>When an error is encountered, the API returns an object with a machine-readable
 error code and a human-readable error message in the response body:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;code&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;API_EXPIRED_API_TOKEN&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Expired API Token&quot;</span>
+<span class="w">  </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"API_EXPIRED_API_TOKEN"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Expired API Token"</span>
 <span class="p">}</span>
 </code></pre></div>
 <table>

@@ -13815,7 +13815,7 @@ intermediate and root certificates).</p>
 <p>After uploading such a certificate via <strong>Settings &rarr; System &rarr; IPF
 Certificates &rarr; Upload</strong>, you will encounter the following error while logging
 in to IP Fabric via SSO:</p>
-<div class="highlight"><pre><span></span><code>{&quot;code&quot;:&quot;API_AUTHENTICATION_FAILURE&quot;,&quot;message&quot;:&quot;Authentication Failure&quot;,&quot;errors&quot;:[{&quot;message&quot;:&quot;Error: unable to verify the first certificate&quot;}]}
+<div class="highlight"><pre><span></span><code>{"code":"API_AUTHENTICATION_FAILURE","message":"Authentication Failure","errors":[{"message":"Error: unable to verify the first certificate"}]}
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -13843,7 +13843,7 @@ certificate chain, do the following:</p>
 <li>
 <p>Verify that the <code>server.crt</code> file indeed has only the server certificate
    itself:</p>
-<div class="highlight"><pre><span></span><code>grep<span class="w"> </span><span class="s1">&#39;CERTIFICATE&#39;</span><span class="w"> </span>server.crt
+<div class="highlight"><pre><span></span><code>grep<span class="w"> </span><span class="s1">'CERTIFICATE'</span><span class="w"> </span>server.crt
 </code></pre></div>
 <ul>
 <li>The command should return only one pair of <code>-----BEGIN CERTIFICATE-----</code>
@@ -13878,7 +13878,7 @@ certificate chain, do the following:</p>
 </li>
 <li>
 <p>Clear the content of <code>server.crt</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span>&gt;<span class="w"> </span>server.crt
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span>&gt;<span class="w"> </span>server.crt
 </code></pre></div>
 </li>
 <li>

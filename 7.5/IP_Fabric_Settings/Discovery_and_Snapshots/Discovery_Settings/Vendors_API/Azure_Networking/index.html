@@ -13694,44 +13694,44 @@ and select <code>Azure</code> from the list.</p>
 <h3 id="role-definitions-for-ip-fabric">Role Definitions for IP Fabric</h3>
 <p>The following JSON format applies to IP Fabric version <code>7.5</code> and above:</p>
 <div class="highlight"><span class="filename">azure-role-7_5.json</span><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;roleName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;IPF discovery role 7.5&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Permissions needed for IP Fabric to discover Azure network infrastructure&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;assignableScopes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">        </span><span class="nt">&quot;permissions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"roleName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"IPF discovery role 7.5"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Permissions needed for IP Fabric to discover Azure network infrastructure"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"assignableScopes"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">        </span><span class="nt">"permissions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">            </span><span class="p">{</span>
-<span class="w">                </span><span class="nt">&quot;actions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Compute/galleries/images/read&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Compute/virtualMachines/instanceView/read&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Compute/virtualMachines/read&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Compute/virtualMachines/vmSizes/read&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Network/*/read&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Network/connections/getikesas/action&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Network/networkInterfaces/effectiveNetworkSecurityGroups/action&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Network/networkInterfaces/effectiveRouteTable/action&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Network/virtualHubs/effectiveRoutes/action&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Network/virtualNetworkGateways/getbgppeerstatus/action&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Network/virtualNetworkGateways/getlearnedroutes/action&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Network/vpnGateways/vpnConnections/vpnLinkConnections/getikesas/action&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Resources/subscriptions/locations/read&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Resources/subscriptions/resourceGroups/read&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Resources/subscriptions/read&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Network/loadBalancers/loadBalancingRules/health/action&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Network/loadBalancers/health/action&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Network/loadBalancers/backendAddressPools/health/action&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Network/applicationGateways/getBackendHealthOnDemand/action&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Network/applicationGateways/backendhealth/action&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Compute/virtualMachineScaleSets/read&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Compute/virtualMachineScaleSets/virtualMachines/read&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Compute/virtualMachineScaleSets/networkInterfaces/read&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Network/expressRouteCircuits/peerings/arpTables/read&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Network/expressRouteCircuits/peerings/routeTables/read&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Network/expressRouteCircuits/read&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;Microsoft.Compute/virtualMachineScaleSets/virtualMachines/instanceView/read&quot;</span>
+<span class="w">                </span><span class="nt">"actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Compute/galleries/images/read"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Compute/virtualMachines/instanceView/read"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Compute/virtualMachines/read"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Compute/virtualMachines/vmSizes/read"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Network/*/read"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Network/connections/getikesas/action"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Network/networkInterfaces/effectiveNetworkSecurityGroups/action"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Network/networkInterfaces/effectiveRouteTable/action"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Network/virtualHubs/effectiveRoutes/action"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Network/virtualNetworkGateways/getbgppeerstatus/action"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Network/virtualNetworkGateways/getlearnedroutes/action"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Network/vpnGateways/vpnConnections/vpnLinkConnections/getikesas/action"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Resources/subscriptions/locations/read"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Resources/subscriptions/resourceGroups/read"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Resources/subscriptions/read"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Network/loadBalancers/loadBalancingRules/health/action"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Network/loadBalancers/health/action"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Network/loadBalancers/backendAddressPools/health/action"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Network/applicationGateways/getBackendHealthOnDemand/action"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Network/applicationGateways/backendhealth/action"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Compute/virtualMachineScaleSets/read"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Compute/virtualMachineScaleSets/virtualMachines/read"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Compute/virtualMachineScaleSets/networkInterfaces/read"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Network/expressRouteCircuits/peerings/arpTables/read"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Network/expressRouteCircuits/peerings/routeTables/read"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Network/expressRouteCircuits/read"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"Microsoft.Compute/virtualMachineScaleSets/virtualMachines/instanceView/read"</span>
 <span class="w">                </span><span class="p">],</span>
-<span class="w">                </span><span class="nt">&quot;notActions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">                </span><span class="nt">&quot;dataActions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">                </span><span class="nt">&quot;notDataActions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">                </span><span class="nt">"notActions"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">                </span><span class="nt">"dataActions"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">                </span><span class="nt">"notDataActions"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">    </span><span class="p">}</span>

@@ -13567,13 +13567,13 @@ select <code>Meraki REST</code> from the list, and fill in:</p>
 <h2 id="login-ip-for-cisco-meraki">Login IP for Cisco Meraki</h2>
 <p>For CLI (SSH/Telnet) discovery, the Login IP represents the IP address that the platform uses to discover the device. IP Fabric discovers Cisco Meraki via API, and therefore, different logic described below is used to assign the Login IP parameter for Meraki devices in the main inventory.</p>
 <div class="highlight"><pre><span></span><code>LAN<span class="w"> </span>IP<span class="w"> </span>is<span class="w"> </span>considered<span class="w"> </span>to<span class="w"> </span>have<span class="w"> </span>the<span class="w"> </span>highest<span class="w"> </span>priority.
--------<span class="w"> </span>key<span class="w"> </span>--&gt;<span class="w"> </span><span class="s1">&#39;lanIp&#39;</span>
+-------<span class="w"> </span>key<span class="w"> </span>--&gt;<span class="w"> </span><span class="s1">'lanIp'</span>
 wan1Ip<span class="w"> </span>has<span class="w"> </span>the<span class="w"> </span>2nd<span class="w"> </span>highest<span class="w"> </span>priority.
--------<span class="w"> </span>key<span class="w"> </span>--&gt;<span class="w"> </span><span class="s1">&#39;wan1Ip&#39;</span>
+-------<span class="w"> </span>key<span class="w"> </span>--&gt;<span class="w"> </span><span class="s1">'wan1Ip'</span>
 wan2Ip<span class="w"> </span>has<span class="w"> </span>the<span class="w"> </span>3rd<span class="w"> </span>highest<span class="w"> </span>priority.
--------<span class="w"> </span>key<span class="w"> </span>--&gt;<span class="w"> </span><span class="s1">&#39;wan2Ip&#39;</span>
+-------<span class="w"> </span>key<span class="w"> </span>--&gt;<span class="w"> </span><span class="s1">'wan2Ip'</span>
 publicIp<span class="w"> </span>has<span class="w"> </span>the<span class="w"> </span>lowest<span class="w"> </span>priority.
--------<span class="w"> </span>key<span class="w"> </span>--&gt;<span class="w"> </span><span class="s1">&#39;publicIp&#39;</span>
+-------<span class="w"> </span>key<span class="w"> </span>--&gt;<span class="w"> </span><span class="s1">'publicIp'</span>
 </code></pre></div>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
@@ -13583,21 +13583,21 @@ publicIp<span class="w"> </span>has<span class="w"> </span>the<span class="w"> <
 <p><a class="glightbox" href="../discovery_snapshot.webp" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Discovery Snapshot" src="../discovery_snapshot.webp" /></a></p>
 <p>The Tasker file contains complete communication between IP Fabric and the Meraki Dashboard. We can use the device hostname to locate the JSON source:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">   </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="s2">&quot;mx01-dl1&quot;</span><span class="p">,</span>
-<span class="w">   </span><span class="nt">&quot;serial&quot;</span><span class="p">:</span><span class="s2">&quot;Q2QN-Q6EY-NP7J&quot;</span><span class="p">,</span>
-<span class="w">   </span><span class="nt">&quot;mac&quot;</span><span class="p">:</span><span class="s2">&quot;0c:8d:db:b0:c2:dc&quot;</span><span class="p">,</span>
-<span class="w">   </span><span class="nt">&quot;networkId&quot;</span><span class="p">:</span><span class="s2">&quot;L_783626335162466320&quot;</span><span class="p">,</span>
-<span class="w">   </span><span class="nt">&quot;model&quot;</span><span class="p">:</span><span class="s2">&quot;MX65&quot;</span><span class="p">,</span>
-<span class="w">   </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">   </span><span class="nt">&quot;lat&quot;</span><span class="p">:</span><span class="mf">37.4180951010362</span><span class="p">,</span>
-<span class="w">   </span><span class="nt">&quot;lng&quot;</span><span class="p">:</span><span class="mf">-122.098531723022</span><span class="p">,</span>
-<span class="w">   </span><span class="nt">&quot;notes&quot;</span><span class="p">:</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">   </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">   </span><span class="nt">&quot;wan1Ip&quot;</span><span class="p">:</span><span class="s2">&quot;192.168.128.4&quot;</span><span class="p">,</span>
-<span class="w">   </span><span class="nt">&quot;wan2Ip&quot;</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
-<span class="w">   </span><span class="nt">&quot;configurationUpdatedAt&quot;</span><span class="p">:</span><span class="s2">&quot;2022-03-05T15:07:48Z&quot;</span><span class="p">,</span>
-<span class="w">   </span><span class="nt">&quot;firmware&quot;</span><span class="p">:</span><span class="s2">&quot;wired-15-44&quot;</span><span class="p">,</span>
-<span class="w">   </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="s2">&quot;https://XXX.meraki.com/DevNetLab-applia/n/xaNlkcig/manage/nodes/new_list/456789654858&quot;</span>
+<span class="w">   </span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"mx01-dl1"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"serial"</span><span class="p">:</span><span class="s2">"Q2QN-Q6EY-NP7J"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"mac"</span><span class="p">:</span><span class="s2">"0c:8d:db:b0:c2:dc"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"networkId"</span><span class="p">:</span><span class="s2">"L_783626335162466320"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"model"</span><span class="p">:</span><span class="s2">"MX65"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"address"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"lat"</span><span class="p">:</span><span class="mf">37.4180951010362</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"lng"</span><span class="p">:</span><span class="mf">-122.098531723022</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"notes"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"tags"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"wan1Ip"</span><span class="p">:</span><span class="s2">"192.168.128.4"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"wan2Ip"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"configurationUpdatedAt"</span><span class="p">:</span><span class="s2">"2022-03-05T15:07:48Z"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"firmware"</span><span class="p">:</span><span class="s2">"wired-15-44"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"url"</span><span class="p">:</span><span class="s2">"https://XXX.meraki.com/DevNetLab-applia/n/xaNlkcig/manage/nodes/new_list/456789654858"</span>
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="known-issue">Known Issue</h2>

@@ -13392,15 +13392,15 @@ API, follow these steps:</p>
    from the GUI (system and service logs, usage data, and a specific snapshot
    <code>SNAPSHOT_ID</code> with its database records) are shown.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;databases&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;discoveryServicesLogs&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;snapshot&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;backupDb&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SNAPSHOT_ID&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;removeCli&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="nt">"databases"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"discoveryServicesLogs"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"snapshot"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"backupDb"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SNAPSHOT_ID"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"removeCli"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;systemLogs&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;usageData&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="nt">"systemLogs"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"usageData"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="p">}</span>
 </code></pre></div>
 </li>
@@ -13408,23 +13408,23 @@ API, follow these steps:</p>
 <p>Obtain the list of jobs by sending a POST request to <code>/tables/jobs</code>. It is
    necessary to include an array that specifies the desired columns.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;columns&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">&quot;downloadFile&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;id&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;isDone&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;status&quot;</span>
+<span class="w">  </span><span class="nt">"columns"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"downloadFile"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"id"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"isDone"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"status"</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>While the techsupport file is being generated, there will be a job with
  <code>running</code> status:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;downloadFile&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;YOUR_JOB_ID&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;isDone&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;running&quot;</span>
+<span class="w">      </span><span class="nt">"downloadFile"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"YOUR_JOB_ID"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"isDone"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"running"</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">  </span><span class="p">],</span>
 <span class="p">}</span>
@@ -13432,12 +13432,12 @@ API, follow these steps:</p>
 <p>Once it is generated, the <code>downloadFile</code> key will have the file location as
  its value.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;downloadFile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/home/autoboss/files/techsupport-YOUR_JOB_ID.tar&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;YOUR_JOB_ID&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;isDone&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;done&quot;</span>
+<span class="w">      </span><span class="nt">"downloadFile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/home/autoboss/files/techsupport-YOUR_JOB_ID.tar"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"YOUR_JOB_ID"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"isDone"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"done"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
