@@ -412,20 +412,6 @@ Without this flag, **Discovery Data Enrichment** does not appear in the **Settin
 
 Since `8.2`, the same flag also enables [reserved labels](../../IP_Fabric_Settings/Discovery_Data_Enrichment/reserved_labels.md) and [label-based access control](../../IP_Fabric_Settings/administration/label_based_access_control.md). Without it, the **Endpoint policies** and **Data policies** pages are hidden, and data policies do not restrict access.
 
-### Aruba Central Discovery (Partial)
-
-Since `8.2`, you can discover switches, gateways, and access points managed by HPE Aruba Networking Central via API. Support is partial: IP Fabric collects device inventory, serial numbers, L2 and L3 interfaces, VLANs, neighbors, ARP and MAC address tables, and routing tables. Other tasks are not yet supported for Aruba Central.
-
-Add the following line to the `global` environment file `/etc/default/ipf-appliance-local`:
-
-```
-ENABLE_DISCOVERY_DEVICES_ARUBANEWCENTRAL=true
-```
-
-After you update the environment file, run the following command to restart the IP Fabric application:
-
-Without this flag, Aruba Central does not appear in **Settings --> Discovery & Snapshots --> Discovery Settings --> Vendors API**.
-
 ### Avocent ACS Discovery
 
 Since `8.2`, you can discover Avocent ACS console servers. Add the following line to the `global` environment file `/etc/default/ipf-appliance-local`:
@@ -459,6 +445,12 @@ sudo systemctl restart ipf-appliance
 Without this flag, discovery rejects a Cisco MDS as an unsupported device (`Unsupported Cisco NX-OS device! (MDS)`), as in earlier versions.
 
 ## Deprecated Feature Flags
+
+### Aruba Central Discovery (Removed in `8.3`)
+
+In `8.2`, discovery of devices managed by HPE Aruba Networking Central via API was enabled by the `ENABLE_DISCOVERY_DEVICES_ARUBANEWCENTRAL` feature flag. Since `8.3`, Aruba Central is always available in **Settings --> Discovery & Snapshots --> Discovery Settings --> Vendors API**.
+
+**This feature was permanently added to the product in the `8.3` release.**
 
 ### ACI `fvTenant` API Endpoint (Removed in `7.5`)
 
