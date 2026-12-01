@@ -13020,16 +13020,16 @@ accommodates all extension images and provides headroom for potential future &ld
 <li>Identify an unused <code>/16</code> subnet in your network and split it into two <code>/17</code> subnets.</li>
 <li>Log in to the IP Fabric appliance using <code>osadmin</code> credentials and switch to the <code>root</code> prompt with <code>sudo -i</code>.</li>
 <li>Run the following command to update the default <code>docker</code> bridge subnet with your chosen subnet (replace <code>xx</code> as needed):
-<div class="highlight"><pre><span></span><code>jq<span class="w"> </span>-n<span class="w"> </span><span class="s1">&#39;{</span>
-<span class="s1">  &quot;userns-remap&quot;: &quot;ipf-docker:ipf-docker&quot;,</span>
-<span class="s1">  &quot;bip&quot;: &quot;xx.xx.0.1/17&quot;,</span>
-<span class="s1">  &quot;default-address-pools&quot;: [</span>
+<div class="highlight"><pre><span></span><code>jq<span class="w"> </span>-n<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">  "userns-remap": "ipf-docker:ipf-docker",</span>
+<span class="s1">  "bip": "xx.xx.0.1/17",</span>
+<span class="s1">  "default-address-pools": [</span>
 <span class="s1">    {</span>
-<span class="s1">      &quot;base&quot;: &quot;xx.xx.128.0/17&quot;,</span>
-<span class="s1">      &quot;size&quot;: 24</span>
+<span class="s1">      "base": "xx.xx.128.0/17",</span>
+<span class="s1">      "size": 24</span>
 <span class="s1">    }</span>
 <span class="s1">  ]</span>
-<span class="s1">}&#39;</span><span class="w"> </span>&gt;<span class="w"> </span>/etc/docker/daemon.json
+<span class="s1">}'</span><span class="w"> </span>&gt;<span class="w"> </span>/etc/docker/daemon.json
 </code></pre></div></li>
 <li>Restart the <code>docker</code> service using <code>systemctl restart docker.service</code>.</li>
 <li>Verify that the new route has been installed by running <code>ip route show</code>.</li>

@@ -13134,7 +13134,7 @@ that have elapsed since 00:00:00 UTC on 1 January 1970.</p>
 
 <span class="c1"># datetime does not accept milliseconds so must divide by 1,000:</span>
 <span class="n">dt</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">utcfromtimestamp</span><span class="p">(</span><span class="n">ts</span><span class="o">/</span><span class="mi">1000</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tzinfo</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">dt</span><span class="o">.</span><span class="n">isoformat</span><span class="p">())</span>  <span class="c1"># &gt;&gt;&gt; &#39;2012-09-29T00:00:00+00:00&#39;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dt</span><span class="o">.</span><span class="n">isoformat</span><span class="p">())</span>  <span class="c1"># &gt;&gt;&gt; '2012-09-29T00:00:00+00:00'</span>
 </code></pre></div>
 </div>
 <h2 id="relative-time">Relative Time</h2>
@@ -13171,7 +13171,7 @@ that have elapsed since 00:00:00 UTC on 1 January 1970.</p>
 <span class="n">ts</span> <span class="o">=</span> <span class="mi">200700</span>  <span class="c1"># seconds</span>
 
 <span class="n">dt</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="n">ts</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">dt</span><span class="p">))</span>  <span class="c1"># &gt;&gt;&gt; &#39;2 days, 7:45:00&#39;</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">dt</span><span class="p">))</span>  <span class="c1"># &gt;&gt;&gt; '2 days, 7:45:00'</span>
 </code></pre></div>
 </div>
 <h2 id="ip-fabric-time-conversion">IP Fabric Time Conversion</h2>

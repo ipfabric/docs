@@ -13402,13 +13402,13 @@ total 8
 <ol>
 <li>
 <p>Forwarding all syslog messages (including system messages):</p>
-<div class="highlight"><pre><span></span><code>destination remote { network(&quot;&lt;YOUR_IP&gt;&quot; transport(&quot;udp&quot;) port(514)); };
+<div class="highlight"><pre><span></span><code>destination remote { network("&lt;YOUR_IP&gt;" transport("udp") port(514)); };
 log { source(s_src); destination(remote); };
 </code></pre></div>
 </li>
 <li>
 <p>Forwarding only IP Fabric syslog messages:</p>
-<div class="highlight"><pre><span></span><code>destination remote { network(&quot;&lt;YOUR_IP&gt;&quot; transport(&quot;udp&quot;) port(514)); };
+<div class="highlight"><pre><span></span><code>destination remote { network("&lt;YOUR_IP&gt;" transport("udp") port(514)); };
 
 log {
   source(s_src);

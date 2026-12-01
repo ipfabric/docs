@@ -13055,14 +13055,14 @@ discovery to be consumed outside the platform.</p>
 <li>
 <p>Send a <code>POST</code> to <code>/tables/inventory/devices</code> with a request body like:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;columns&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;hostname&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;taskKey&quot;</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">&quot;snapshot&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;$last&quot;</span>
+<span class="w">  </span><span class="nt">"columns"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"hostname"</span><span class="p">,</span><span class="w"> </span><span class="s2">"taskKey"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"snapshot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$last"</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>You can (and probably would) filter that list (for example, for a specific
  device with the hostname <code>SWITCH01</code>) by including a <code>key:value</code> pair:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">&quot;filters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;hostname&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;eq&quot;</span><span class="p">,</span><span class="s2">&quot;SWITCH01&quot;</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><span class="nt">"filters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"hostname"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"eq"</span><span class="p">,</span><span class="s2">"SWITCH01"</span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>This provides you with the task ID for the discovery of the device in
@@ -13079,7 +13079,7 @@ discovery to be consumed outside the platform.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ipfabric</span><span class="w"> </span><span class="kn">import</span> <span class="n">IPFClient</span>
 
 <span class="n">ipf</span> <span class="o">=</span> <span class="n">IPFClient</span><span class="p">()</span>
-<span class="n">device</span> <span class="o">=</span> <span class="n">ipf</span><span class="o">.</span><span class="n">devices</span><span class="o">.</span><span class="n">by_sn</span><span class="p">[</span><span class="s1">&#39;DEVICE_SERIAL_NUMBER&#39;</span><span class="p">]</span>
+<span class="n">device</span> <span class="o">=</span> <span class="n">ipf</span><span class="o">.</span><span class="n">devices</span><span class="o">.</span><span class="n">by_sn</span><span class="p">[</span><span class="s1">'DEVICE_SERIAL_NUMBER'</span><span class="p">]</span>
 <span class="n">json_log</span> <span class="o">=</span> <span class="n">device</span><span class="o">.</span><span class="n">get_log_file</span><span class="p">()</span>
 </code></pre></div>
 

@@ -13086,38 +13086,38 @@
 <h2 id="code-snippet">Code Snippet</h2>
 <p>We will test unicast path simulation with the following code snippet. There are
 more examples in our Git repository.</p>
-<div class="highlight"><pre><span></span><code><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">Unicast path simulation with IP Fabric&#39;s Python package (valid for version 4.3 and later)</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="sd">"""</span>
+<span class="sd">Unicast path simulation with IP Fabric's Python package (valid for version 4.3 and later)</span>
+<span class="sd">"""</span>
 <span class="c1"># from ipfabric_diagrams import IPFDiagram, PathLookupSettings, Unicast, Algorithm, EntryPoint, OtherOptions  # SDK &lt; v6.2</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ipfabric.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">IPFDiagram</span><span class="p">,</span> <span class="n">PathLookupSettings</span><span class="p">,</span> <span class="n">Unicast</span><span class="p">,</span> <span class="n">Algorithm</span><span class="p">,</span> <span class="n">EntryPoint</span><span class="p">,</span> <span class="n">OtherOptions</span>  <span class="c1"># SDK &gt;= v6.2</span>
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
-    <span class="n">ipf</span> <span class="o">=</span> <span class="n">IPFDiagram</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s1">&#39;https://ipfabric_fqdn/&#39;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s1">&#39;api_token&#39;</span><span class="p">,</span> <span class="n">verify</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="n">ipf</span> <span class="o">=</span> <span class="n">IPFDiagram</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s1">'https://ipfabric_fqdn/'</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s1">'api_token'</span><span class="p">,</span> <span class="n">verify</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;  </span><span class="se">\n</span><span class="s1">Starting with path simulation..&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'  </span><span class="se">\n</span><span class="s1">Starting with path simulation..'</span><span class="p">)</span>
     <span class="n">uni</span> <span class="o">=</span> <span class="n">Unicast</span><span class="p">(</span>
-        <span class="n">startingPoint</span><span class="o">=</span><span class="s1">&#39;10.38.115.1&#39;</span><span class="p">,</span>
-        <span class="n">destinationPoint</span><span class="o">=</span><span class="s1">&#39;10.66.126.1&#39;</span><span class="p">,</span>
-        <span class="n">protocol</span><span class="o">=</span><span class="s1">&#39;tcp&#39;</span><span class="p">,</span>
-        <span class="n">srcPorts</span><span class="o">=</span><span class="s1">&#39;10000&#39;</span><span class="p">,</span>
-        <span class="n">dstPorts</span><span class="o">=</span><span class="s1">&#39;80&#39;</span><span class="p">,</span>
+        <span class="n">startingPoint</span><span class="o">=</span><span class="s1">'10.38.115.1'</span><span class="p">,</span>
+        <span class="n">destinationPoint</span><span class="o">=</span><span class="s1">'10.66.126.1'</span><span class="p">,</span>
+        <span class="n">protocol</span><span class="o">=</span><span class="s1">'tcp'</span><span class="p">,</span>
+        <span class="n">srcPorts</span><span class="o">=</span><span class="s1">'10000'</span><span class="p">,</span>
+        <span class="n">dstPorts</span><span class="o">=</span><span class="s1">'80'</span><span class="p">,</span>
         <span class="n">ttl</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
         <span class="n">fragmentOffset</span><span class="o">=</span><span class="mi">0</span>
     <span class="p">)</span>
 
     <span class="n">json_data</span> <span class="o">=</span> <span class="n">ipf</span><span class="o">.</span><span class="n">diagram_json</span><span class="p">(</span><span class="n">uni</span><span class="p">)</span>
 
-    <span class="n">path_result</span> <span class="o">=</span> <span class="n">json_data</span><span class="p">[</span><span class="s1">&#39;pathlookup&#39;</span><span class="p">][</span><span class="s1">&#39;passingTraffic&#39;</span><span class="p">]</span>
+    <span class="n">path_result</span> <span class="o">=</span> <span class="n">json_data</span><span class="p">[</span><span class="s1">'pathlookup'</span><span class="p">][</span><span class="s1">'passingTraffic'</span><span class="p">]</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"""</span>
 <span class="s2">    Simulation finished. Legend:</span>
 <span class="s2">    - all = all traffic is reaching destination</span>
 <span class="s2">    - part = some traffic is reaching destination</span>
 <span class="s2">    - none = some traffic is reaching destination</span>
-<span class="s2">    &quot;&quot;&quot;</span><span class="p">)</span>
+<span class="s2">    """</span><span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;  Result is : </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">path_result</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'  Result is : </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">path_result</span><span class="p">))</span>
     <span class="nb">print</span><span class="p">()</span>
 
     <span class="n">ipf</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>

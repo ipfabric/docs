@@ -13168,21 +13168,21 @@
 <p class="admonition-title">Example Snapshot Creation Using IP Fabric API</p>
 <p>Example Snapshot POST JSON Body:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;snapshotName&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Name of the Snapshot&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;snapshotNote&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Some notes to describe the snapshot&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;networks&quot;</span><span class="o">:</span>
+<span class="w">    </span><span class="s2">"snapshotName"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Name of the Snapshot"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"snapshotNote"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Some notes to describe the snapshot"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"networks"</span><span class="o">:</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="s2">&quot;exclude&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">            </span><span class="s2">&quot;include&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">&quot;10.66.0.0/16&quot;</span><span class="w"> </span><span class="p">]</span>
+<span class="w">            </span><span class="s2">"exclude"</span><span class="o">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">            </span><span class="s2">"include"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"10.66.0.0/16"</span><span class="w"> </span><span class="p">]</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">    </span><span class="s2">&quot;seedList&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">&quot;10.66.255.104/31&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;10.66.0.1/32&quot;</span><span class="w"> </span><span class="p">],</span>
-<span class="w">    </span><span class="s2">&quot;vendorApi&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span><span class="s2">"seedList"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"10.66.255.104/31"</span><span class="p">,</span><span class="w"> </span><span class="s2">"10.66.0.1/32"</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="s2">"vendorApi"</span><span class="o">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Example cURL Command:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s1">&#39;https://{ipf_server}/api/{api_version}/snapshots&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--header<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span>--header<span class="w"> </span><span class="s1">&#39;X-API-Token: {api_token}&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;snapshotName&quot;:&quot;Name of the Snapshot&quot;,&quot;snapshotNote&quot;:&quot;Some notes to describe the snapshot&quot;,&quot;networks&quot;:{&quot;exclude&quot;:[],&quot;include&quot;:[&quot;10.66.0.0/16&quot;]},&quot;seedList&quot;:[&quot;10.66.255.104/31&quot;,&quot;10.66.0.1/32&quot;],&quot;vendorApi&quot;:[]}&#39;</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s1">'https://{ipf_server}/api/{api_version}/snapshots'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--header<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>--header<span class="w"> </span><span class="s1">'X-API-Token: {api_token}'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"snapshotName":"Name of the Snapshot","snapshotNote":"Some notes to describe the snapshot","networks":{"exclude":[],"include":["10.66.0.0/16"]},"seedList":["10.66.255.104/31","10.66.0.1/32"],"vendorApi":[]}'</span>
 </code></pre></div>
 </div>
 <p>Let&rsquo;s see how it looks when using Postman:</p>
@@ -13191,61 +13191,61 @@
 <p>There is a long list of what you can use in the request body to change the settings for this new discovery. The example above is probably enough for some use cases. If you wanted to change different settings, you can collect the settings of your IP Fabric instance via a <code>GET</code> on the endpoint <code>/api/{api_version}/settings</code>.</p>
 <p>The response will look like this <em>(this is just an extract of the JSON)</em>:</p>
 <div class="highlight"><span class="filename">Snapshot settings JSON</span><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;fullBgpLimit&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;enabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;threshold&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">500000</span>
+<span class="w">    </span><span class="nt">"fullBgpLimit"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"threshold"</span><span class="p">:</span><span class="w"> </span><span class="mi">500000</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;networks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;exclude&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">        </span><span class="nt">&quot;include&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;10.66.0.0/16&quot;</span>
+<span class="w">    </span><span class="nt">"networks"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"exclude"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">        </span><span class="nt">"include"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">"10.66.0.0/16"</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;resolveNames&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;discoveryDevices&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="nt">"resolveNames"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"discoveryDevices"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;scanner&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;enabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span><span class="nt">"scanner"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;traceroute&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;scope&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;10.0.0.0/8&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;100.64.0.0/10&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;169.254.0.0/16&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;172.16.0.0/12&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;192.168.0.0/16&quot;</span>
+<span class="w">    </span><span class="nt">"traceroute"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">"10.0.0.0/8"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"100.64.0.0/10"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"169.254.0.0/16"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"172.16.0.0/12"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"192.168.0.0/16"</span>
 <span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;protocol&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;icmp&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;port&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">        </span><span class="nt">"protocol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"icmp"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;limitDiscoveryTasks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;alreadyDiscovered&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;sourceOfTasks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;arp&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;routes&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;trace&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;xdp&quot;</span>
+<span class="w">    </span><span class="nt">"limitDiscoveryTasks"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"alreadyDiscovered"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"sourceOfTasks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">"arp"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"routes"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"trace"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"xdp"</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;allowTelnet&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;timeouts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;login&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;session&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">    </span><span class="nt">"allowTelnet"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"timeouts"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"login"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"session"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;cliSessionsLimit&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;enabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span><span class="nt">"cliSessionsLimit"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;cliRetryLimit&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;default&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;authFail&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;tacacs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;retry&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;delay&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span>
+<span class="w">    </span><span class="nt">"cliRetryLimit"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"authFail"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"tacacs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"retry"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"delay"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;seedList&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;10.66.255.104/31&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;10.0.0.1/32&quot;</span>
+<span class="w">    </span><span class="nt">"seedList"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"10.66.255.104/31"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"10.0.0.1/32"</span>
 <span class="w">    </span><span class="p">],</span>
 <span class="w">    </span><span class="p">[</span><span class="err">...</span><span class="p">]</span>
 </code></pre></div>

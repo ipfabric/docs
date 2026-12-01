@@ -13312,11 +13312,11 @@
 <p>First, import and initialize <code>IPFClient</code> with selecting the loaded snapshot you wish to modify:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ipfabric</span><span class="w"> </span><span class="kn">import</span> <span class="n">IPFClient</span>
 
-<span class="n">ipf</span> <span class="o">=</span> <span class="n">IPFClient</span><span class="p">(</span><span class="s1">&#39;https://demo3.ipfabric.io/&#39;</span><span class="p">,</span> <span class="n">auth</span><span class="o">=</span><span class="s1">&#39;token&#39;</span><span class="p">,</span> <span class="n">snapshot_id</span><span class="o">=</span><span class="s1">&#39;$last&#39;</span><span class="p">)</span>
+<span class="n">ipf</span> <span class="o">=</span> <span class="n">IPFClient</span><span class="p">(</span><span class="s1">'https://demo3.ipfabric.io/'</span><span class="p">,</span> <span class="n">auth</span><span class="o">=</span><span class="s1">'token'</span><span class="p">,</span> <span class="n">snapshot_id</span><span class="o">=</span><span class="s1">'$last'</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="refresh-devices">Refresh Device(s)</h3>
 <div class="highlight"><pre><span></span><code><span class="n">ipf</span><span class="o">.</span><span class="n">snapshot</span><span class="o">.</span><span class="n">rediscover_devices</span><span class="p">(</span>
-     <span class="n">devices</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;a2dff68&#39;</span><span class="p">,</span> <span class="n">ipf</span><span class="o">.</span><span class="n">devices</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">&#39;BADSN&#39;</span><span class="p">],</span>
+     <span class="n">devices</span><span class="o">=</span><span class="p">[</span><span class="s1">'a2dff68'</span><span class="p">,</span> <span class="n">ipf</span><span class="o">.</span><span class="n">devices</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">'BADSN'</span><span class="p">],</span>
      <span class="n">wait_for_discovery</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">wait_for_assurance</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">retry</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
      <span class="n">skip_invalid_devices</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># Default, see below</span>
  <span class="p">)</span>
@@ -13332,7 +13332,7 @@
 </ul>
 <h3 id="delete-devices">Delete Device(s)</h3>
 <div class="highlight"><pre><span></span><code><span class="n">ipf</span><span class="o">.</span><span class="n">snapshot</span><span class="o">.</span><span class="n">delete_devices</span><span class="p">(</span>
-     <span class="n">devices</span><span class="o">=</span><span class="p">[</span><span class="n">ipf</span><span class="o">.</span><span class="n">devices</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s1">&#39;BADSN&#39;</span><span class="p">],</span>
+     <span class="n">devices</span><span class="o">=</span><span class="p">[</span><span class="n">ipf</span><span class="o">.</span><span class="n">devices</span><span class="o">.</span><span class="n">all</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s1">'BADSN'</span><span class="p">],</span>
      <span class="n">wait_for_discovery</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">wait_for_assurance</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">retry</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
      <span class="n">skip_invalid_devices</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># Default, see above</span>
  <span class="p">)</span>
@@ -13342,7 +13342,7 @@
 </code></pre></div>
 <h3 id="add-devices">Add Device(s)</h3>
 <div class="highlight"><pre><span></span><code><span class="n">ipf</span><span class="o">.</span><span class="n">snapshot</span><span class="o">.</span><span class="n">add_ip_devices</span><span class="p">(</span>
-     <span class="n">ip</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;1.1.1.1&#39;</span><span class="p">,</span> <span class="s1">&#39;10.0.0.0/31&#39;</span><span class="p">],</span>  <span class="c1"># Also accepts ipaddress.IPv4* objects</span>
+     <span class="n">ip</span><span class="o">=</span><span class="p">[</span><span class="s1">'1.1.1.1'</span><span class="p">,</span> <span class="s1">'10.0.0.0/31'</span><span class="p">],</span>  <span class="c1"># Also accepts ipaddress.IPv4* objects</span>
      <span class="n">wait_for_discovery</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">wait_for_assurance</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">retry</span><span class="o">=</span><span class="mi">5</span>
  <span class="p">)</span>
 </code></pre></div>
@@ -13359,7 +13359,7 @@
 <li>rediscover devices with command timeout</li>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="n">ipf</span><span class="o">.</span><span class="n">snapshot</span><span class="o">.</span><span class="n">add_devices</span><span class="p">(</span>
-    <span class="n">ip</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;1.1.1.1&#39;</span><span class="p">,</span> <span class="s1">&#39;10.0.0.0/31&#39;</span><span class="p">],</span>  <span class="c1"># Also accepts ipaddress.IPv4* objects</span>
+    <span class="n">ip</span><span class="o">=</span><span class="p">[</span><span class="s1">'1.1.1.1'</span><span class="p">,</span> <span class="s1">'10.0.0.0/31'</span><span class="p">],</span>  <span class="c1"># Also accepts ipaddress.IPv4* objects</span>
     <span class="n">refresh_vendor_api</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">retry_timed_out</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">wait_for_discovery</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">wait_for_assurance</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">retry</span><span class="o">=</span><span class="mi">5</span>
@@ -13373,9 +13373,9 @@
 <p>Retrieve the snapshot ID and the serial numbers of the devices you want to
    update using, for example, <code>/tables/inventory/devices</code> with a request body like:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;columns&quot;</span><span class="p">:[</span><span class="s2">&quot;sn&quot;</span><span class="p">,</span><span class="s2">&quot;hostname&quot;</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">&quot;filters&quot;</span><span class="p">:{</span><span class="s2">&quot;siteName&quot;</span><span class="p">,[</span><span class="s2">&quot;like&quot;</span><span class="p">,</span><span class="s2">&quot;L38&quot;</span><span class="p">]}</span>
-<span class="w">  </span><span class="nt">&quot;snapshot&quot;</span><span class="p">:</span><span class="s2">&quot;$last&quot;</span>
+<span class="w">  </span><span class="nt">"columns"</span><span class="p">:[</span><span class="s2">"sn"</span><span class="p">,</span><span class="s2">"hostname"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"filters"</span><span class="p">:{</span><span class="s2">"siteName"</span><span class="p">,[</span><span class="s2">"like"</span><span class="p">,</span><span class="s2">"L38"</span><span class="p">]}</span>
+<span class="w">  </span><span class="nt">"snapshot"</span><span class="p">:</span><span class="s2">"$last"</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>This returns the actual snapshot ID for <code>$last</code>, and the list of serial numbers
@@ -13385,7 +13385,7 @@
 <p>Send a <code>POST</code> to <code>/snapshots/XXXXXXXXXXX/devices</code>, where <code>XXXXXXXXXX</code> is the
    snapshot ID that needs to be refreshed, with a request body like:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;snList&quot;</span><span class="p">:[</span><span class="s2">&quot;SN_AAAA&quot;</span><span class="p">,</span><span class="s2">&quot;SN_BBBB&quot;</span><span class="p">,</span><span class="s2">&quot;SN_CCCC&quot;</span><span class="p">]</span>
+<span class="w">  </span><span class="nt">"snList"</span><span class="p">:[</span><span class="s2">"SN_AAAA"</span><span class="p">,</span><span class="s2">"SN_BBBB"</span><span class="p">,</span><span class="s2">"SN_CCCC"</span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Here, <code>SN_AAAA</code>, <code>SN_BBBB</code>, and <code>SN_CCCC</code> are the serial numbers of the
@@ -13401,7 +13401,7 @@
 <li>
 <p>Send a <code>DELETE</code> to <code>/snapshots/XXXXXXXXXXX/devices</code>, where <code>XXXXXXXXXX</code> is the
    snapshot ID that devices need to be deleted from, with a request body like:</p>
-<div class="highlight"><pre><span></span><code><span class="p">[</span><span class="s2">&quot;SN_AAAA&quot;</span><span class="p">,</span><span class="s2">&quot;SN_BBBB&quot;</span><span class="p">,</span><span class="s2">&quot;SN_CCCC&quot;</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><span class="p">[</span><span class="s2">"SN_AAAA"</span><span class="p">,</span><span class="s2">"SN_BBBB"</span><span class="p">,</span><span class="s2">"SN_CCCC"</span><span class="p">]</span>
 </code></pre></div>
 <p>Here, <code>SN_AAAA</code>, <code>SN_BBBB</code>, and <code>SN_CCCC</code> are the serial numbers of the
  devices that need to be deleted.</p>
@@ -13420,9 +13420,9 @@
 </ul>
 <p>Send a <code>POST</code> to <code>/snapshots/XXXXXXXXXXX/devices</code>, where <code>XXXXXXXXXX</code> is the snapshot ID that needs to be modified, with a request body like:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w"> </span><span class="nt">&quot;ipList&quot;</span><span class="p">:[</span><span class="s2">&quot;10.0.0.1&quot;</span><span class="p">,</span><span class="s2">&quot;10.0.1.0/24&quot;</span><span class="p">],</span>
-<span class="w"> </span><span class="nt">&quot;retryTimedOut&quot;</span><span class="p">:</span><span class="kc">true</span>
-<span class="w"> </span><span class="nt">&quot;vendorApi&quot;</span><span class="p">:[]</span><span class="w"> </span><span class="c1">// Required, see the note above</span>
+<span class="w"> </span><span class="nt">"ipList"</span><span class="p">:[</span><span class="s2">"10.0.0.1"</span><span class="p">,</span><span class="s2">"10.0.1.0/24"</span><span class="p">],</span>
+<span class="w"> </span><span class="nt">"retryTimedOut"</span><span class="p">:</span><span class="kc">true</span>
+<span class="w"> </span><span class="nt">"vendorApi"</span><span class="p">:[]</span><span class="w"> </span><span class="c1">// Required, see the note above</span>
 <span class="p">}</span>
 </code></pre></div>
 <ul>

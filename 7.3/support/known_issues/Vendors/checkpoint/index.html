@@ -13223,13 +13223,13 @@ additional information.</p>
 <p>The extended command can be defined from CLISH, but the path depends on the OS
 version currently installed. For example, if the OS version is <code>R80.40</code>, the
 command would be:</p>
-<div class="highlight"><pre><span></span><code>&gt; add command ipf_pdp path /opt/CPsuite-R80.40/fw1/bin/pdp description &quot;PDP for IP Fabric&quot;
-&gt; add command ipf_pep path /opt/CPsuite-R80.40/fw1/bin/pep description &quot;PEP for IP Fabric&quot;
+<div class="highlight"><pre><span></span><code>&gt; add command ipf_pdp path /opt/CPsuite-R80.40/fw1/bin/pdp description "PDP for IP Fabric"
+&gt; add command ipf_pep path /opt/CPsuite-R80.40/fw1/bin/pep description "PEP for IP Fabric"
 &gt; save config
 </code></pre></div>
 <p>Alternatively, you can define the extended command from expert mode by using the environment variable <code>$FWDIR</code>. The <code>-s</code> option saves the configuration:</p>
-<div class="highlight"><pre><span></span><code># clish -s -c &quot;add command ipf_pdp path $FWDIR/bin/pdp description \&quot;PDP for IP Fabric\&quot;&quot;
-# clish -s -c &quot;add command pep path $FWDIR/bin/pep description \&quot;PEP for IP Fabric\&quot;&quot;
+<div class="highlight"><pre><span></span><code># clish -s -c "add command ipf_pdp path $FWDIR/bin/pdp description \"PDP for IP Fabric\""
+# clish -s -c "add command pep path $FWDIR/bin/pep description \"PEP for IP Fabric\""
 </code></pre></div>
 <p>Don&rsquo;t forget to update the related role and add the <code>ipf_pdp</code> and <code>ipf_pep</code>
 extended commands to it if needed. See the
