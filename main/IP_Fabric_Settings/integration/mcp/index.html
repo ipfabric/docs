@@ -6975,6 +6975,67 @@ here.
 </li>
       
         <li class="md-nav__item">
+  <a href="#sign-in-with-oauth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign in with OAuth
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sign in with OAuth">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#codex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Codex
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claude-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claude Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#advanced-claude-desktop-on-macos-local-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced: Claude Desktop on macOS (local bridge)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#if-browser-sign-in-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If browser sign-in fails
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#step-2-generate-an-api-token" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -16885,6 +16946,67 @@ here.
 </li>
       
         <li class="md-nav__item">
+  <a href="#sign-in-with-oauth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign in with OAuth
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sign in with OAuth">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#codex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Codex
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claude-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claude Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#advanced-claude-desktop-on-macos-local-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced: Claude Desktop on macOS (local bridge)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#if-browser-sign-in-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If browser sign-in fails
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#step-2-generate-an-api-token" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -17341,18 +17463,18 @@ assistants can use to answer your network-related questions.</p>
 <h2 id="prerequisites">Prerequisites</h2>
 <ul>
 <li>HTTPS access to an instance of <strong>IP Fabric</strong></li>
-<li><strong><a href="../api_tokens/">API Token</a></strong> from your IP Fabric instance with
-  appropriate permissions</li>
+<li>For browser sign-in, an IP Fabric account with the <code>mcp</code> policy in one of its roles.
+  For token authentication, an <a href="../api_tokens/">API token</a> with the required permissions.</li>
 <li><strong>MCP Server Terms &amp; Conditions</strong> accepted and the server enabled in the IP Fabric UI (see
   <a href="#step-1-enable-the-mcp-server-in-ip-fabric">Step 1</a> below)</li>
-<li>An AI assistant that supports MCP — tested with <strong>Claude Desktop</strong> and
-  <strong>VS Code with GitHub Copilot</strong></li>
+<li>An MCP client: this guide covers browser sign-in for Codex, Claude Code, and Claude Desktop,
+  and API token setup for Claude Desktop and VS Code with GitHub Copilot.</li>
 </ul>
 <h2 id="security-considerations">Security Considerations</h2>
 <ul>
-<li><strong>API Token:</strong> Your IP Fabric API token is used to authenticate AI assistant requests. The MCP server
-  has no implicit access to IP Fabric data — every request is authorized solely through the provided
-  API token. Generate a dedicated token with the minimum required permissions and rotate it regularly.</li>
+<li><strong>Browser sign-in (OAuth):</strong> You approve read access for the client. Your IP Fabric roles still
+  determine which data it can read. The <code>mcp</code> policy allows a connection; it does not grant data access.</li>
+<li><strong>API token:</strong> Generate a dedicated token with the minimum permissions required and rotate it regularly.</li>
 <li><strong>Network Access:</strong> The MCP server runs on the IP Fabric appliance and is accessed over HTTPS. Ensure
   appropriate network segmentation and firewall rules are in place between your AI client and the
   appliance.</li>
@@ -17369,8 +17491,96 @@ assistants can use to answer your network-related questions.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../images/settings/IP_Fabric_Settings-Integration-MCP_Server.webp" data-desc-position="bottom"><img alt="MCP Server settings page" src="../../../images/settings/IP_Fabric_Settings-Integration-MCP_Server.webp"></a></p>
 <p>Once enabled, the MCP server endpoint is available at
 <code>https://&lt;your-ipfabric-host&gt;/mcp</code>.</p>
+<p>Choose one connection method. To sign in with your IP Fabric account, follow the instructions below
+and skip to <a href="#step-4-use-the-mcp-server">Step 4</a>. To use an API token, continue with
+<a href="#step-2-generate-an-api-token">Step 2</a>.</p>
+<h2 id="sign-in-with-oauth">Sign in with OAuth</h2>
+<p>Follow <strong>only the section for your client</strong>. <a href="#codex">Codex</a> and <a href="#claude-code">Claude Code</a> connect
+directly: register the appliance once, then sign in through your browser. Neither needs a local proxy.
+For Claude Desktop on macOS, use the <a href="#advanced-claude-desktop-on-macos-local-bridge">advanced local bridge setup</a>.</p>
+<p>Replace <code>&lt;your-ipfabric-host&gt;</code> with the hostname you use to open IP Fabric. For example, if you sign
+in at <code>https://ipfabric.example.com</code>, your MCP server URL is <code>https://ipfabric.example.com/mcp</code>.
+Leave the callback settings unchanged: they point back to your computer, not the appliance.
+Check the client name and account in the browser before approving access.</p>
+<h3 id="codex">Codex</h3>
+<p>Add this entry to <code>~/.codex/config.toml</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[mcp_servers.ipfabric]</span>
+<span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"https://&lt;your-ipfabric-host&gt;/mcp"</span>
+<span class="n">scopes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"ipf:read"</span><span class="p">,</span><span class="w"> </span><span class="s2">"offline_access"</span><span class="p">]</span>
+
+<span class="k">[mcp_servers.ipfabric.oauth]</span>
+<span class="n">client_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ipf-codex-native"</span>
+<span class="n">callback_url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"http://127.0.0.1:33989/callback"</span>
+<span class="n">callback_port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">33989</span>
+</code></pre></div>
+<p>Run <code>codex mcp login ipfabric</code> and approve in the browser. Start a new Codex session and ask it to
+list IP Fabric snapshots.</p>
+<h3 id="claude-code">Claude Code</h3>
+<p>Run these commands in an interactive terminal. Claude Code gets the scopes from the appliance and
+returns to <code>http://localhost:33990/callback</code> after sign-in.</p>
+<div class="highlight"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add-json<span class="w"> </span>--scope<span class="w"> </span>user<span class="w"> </span>ipfabric<span class="w"> </span><span class="s1">'{"type":"http","url":"https://&lt;your-ipfabric-host&gt;/mcp","oauth":{"clientId":"ipf-claude-code-native","callbackPort":33990}}'</span>
+claude<span class="w"> </span>mcp<span class="w"> </span>login<span class="w"> </span>ipfabric
+</code></pre></div>
+<p>Approve in the browser. Start a new Claude Code session and use <code>/mcp</code> to check that <code>ipfabric</code> is connected.</p>
+<h3 id="advanced-claude-desktop-on-macos-local-bridge">Advanced: Claude Desktop on macOS (local bridge)</h3>
+<p>This setup uses <code>mcp-remote</code> to connect Desktop to the appliance. The bridge handles the registered
+sign-in callback (<code>http://127.0.0.1:33991/callback</code>) and passes tool requests between the two.
+The installation and configuration below are for this bridge, not for OAuth in general.</p>
+<p><strong>1. Install the bridge.</strong> Install <a href="https://nodejs.org/">Node.js</a> 22 or newer, then run the following
+in a terminal. The fixed directory keeps the bridge available even if the <code>npx</code> cache is cleared.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">MCP_REMOTE_HOME</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/share/ipfabric-mcp-remote"</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$MCP_REMOTE_HOME</span><span class="s2">/auth"</span>
+chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span><span class="s2">"</span><span class="nv">$MCP_REMOTE_HOME</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$MCP_REMOTE_HOME</span><span class="s2">/auth"</span>
+npm<span class="w"> </span>install<span class="w"> </span>--prefix<span class="w"> </span><span class="s2">"</span><span class="nv">$MCP_REMOTE_HOME</span><span class="s2">"</span><span class="w"> </span>--save-exact<span class="w"> </span>--ignore-scripts<span class="w"> </span>mcp-remote@0.2.5
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s1">'{"client_id":"ipf-claude-desktop-native","token_endpoint_auth_method":"none"}'</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$MCP_REMOTE_HOME</span><span class="s2">/client-info.json"</span>
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s1">'{"scope":"ipf:read offline_access"}'</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$MCP_REMOTE_HOME</span><span class="s2">/client-metadata.json"</span>
+</code></pre></div>
+<p><strong>2. Sign in once from the same terminal.</strong> Desktop can stop waiting before you finish signing in.
+Signing in here first lets Desktop reuse the connection. The <code>auth</code> directory holds your sign-in
+tokens; do not share it.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">MCP_REMOTE_CONFIG_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$MCP_REMOTE_HOME</span><span class="s2">/auth"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>node<span class="w"> </span><span class="s2">"</span><span class="nv">$MCP_REMOTE_HOME</span><span class="s2">/node_modules/mcp-remote/dist/proxy.js"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'https://&lt;your-ipfabric-host&gt;/mcp'</span><span class="w"> </span><span class="m">33991</span><span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--callback-path<span class="w"> </span>/callback<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--static-oauth-client-info<span class="w"> </span><span class="s2">"@</span><span class="nv">$MCP_REMOTE_HOME</span><span class="s2">/client-info.json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--static-oauth-client-metadata<span class="w"> </span><span class="s2">"@</span><span class="nv">$MCP_REMOTE_HOME</span><span class="s2">/client-metadata.json"</span><span class="w"> </span>--auth-timeout<span class="w"> </span><span class="m">300</span>
+</code></pre></div>
+<p>Approve in the browser. Once the proxy connects, press <code>Ctrl+C</code>.</p>
+<p><strong>3. Connect Desktop to the bridge.</strong> Open <strong>Settings → Developer → Edit Config</strong>. Add the
+<code>ipfabric</code> entry below to <code>mcpServers</code>, keeping any existing entries. Replace <code>&lt;node&gt;</code> with the path
+from <code>command -v node</code> and <code>&lt;home&gt;</code> with the path from <code>echo "$HOME"</code>. Desktop does not expand <code>~</code>
+or <code>$HOME</code> in this file.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"ipfabric"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;node&gt;"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"&lt;home&gt;/.local/share/ipfabric-mcp-remote/node_modules/mcp-remote/dist/proxy.js"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"https://&lt;your-ipfabric-host&gt;/mcp"</span><span class="p">,</span><span class="w"> </span><span class="s2">"33991"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"--host"</span><span class="p">,</span><span class="w"> </span><span class="s2">"127.0.0.1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--callback-path"</span><span class="p">,</span><span class="w"> </span><span class="s2">"/callback"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"--static-oauth-client-info"</span><span class="p">,</span><span class="w"> </span><span class="s2">"@&lt;home&gt;/.local/share/ipfabric-mcp-remote/client-info.json"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"--static-oauth-client-metadata"</span><span class="p">,</span><span class="w"> </span><span class="s2">"@&lt;home&gt;/.local/share/ipfabric-mcp-remote/client-metadata.json"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"--auth-timeout"</span><span class="p">,</span><span class="w"> </span><span class="s2">"300"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--silent"</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"env"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"MCP_REMOTE_CONFIG_DIR"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;home&gt;/.local/share/ipfabric-mcp-remote/auth"</span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Quit Claude Desktop with <code>Cmd+Q</code> and reopen it. Start a new chat and check for <code>ipfabric</code> in the tools list.</p>
+<h3 id="if-browser-sign-in-fails">If browser sign-in fails</h3>
+<ul>
+<li><strong>Certificate error:</strong> If your organization uses a private certificate authority, ask for its public
+  PEM certificate. Set <code>CODEX_CA_CERTIFICATE</code> (Codex) or <code>NODE_EXTRA_CA_CERTS</code> (Claude Code and the
+  Desktop proxy) to the absolute path before sign-in. Use the same setting when you run the client;
+  for Desktop, add <code>NODE_EXTRA_CA_CERTS</code> to the connector’s <code>env</code>. Keep certificate verification enabled.</li>
+<li><strong>Callback failed:</strong> Check that the client’s callback port is free on your computer. Use the client ID
+  and callback settings shown above; <code>localhost</code> and <code>127.0.0.1</code> are not interchangeable here.</li>
+<li><strong>Approval refused:</strong> Ask your administrator to check your role for the <code>mcp</code> policy.</li>
+</ul>
+<p>To revoke access, open <code>https://&lt;your-ipfabric-host&gt;/mcp-consent/connections</code> in your browser and
+disconnect the client. Its next request is refused. To reconnect, repeat the sign-in for that client.</p>
 <h2 id="step-2-generate-an-api-token">Step 2 — Generate an API Token</h2>
-<p>The MCP server authenticates to IP Fabric using an API token. The token’s
+<p>If you chose API token authentication, create a token for the client. The token’s
 <a href="../api_tokens/">Role-Based Access Control (RBAC)</a>
 scope is fully respected — the MCP server (and therefore the AI assistant) can
 only access the data and actions permitted by the role assigned to the token.</p>
@@ -17383,10 +17593,10 @@ your use case. For instructions on creating an API token, see
 how the token is used for authentication, see
 <a href="../../../IP_Fabric_API/authentication/#api-token">Authentication — API Token</a>.</p>
 <h2 id="step-3-connect-to-an-ai-assistant">Step 3 — Connect to an AI Assistant</h2>
+<p>The examples in this step use an API token. For browser sign-in, see <a href="#sign-in-with-oauth">Sign in with OAuth</a>.</p>
 <h3 id="claude-desktop">Claude Desktop</h3>
-<p>At the time of writing, Claude Desktop only supports local (stdio) MCP servers.
-A local proxy is therefore needed to connect to the remote IP Fabric MCP server.
-This requires <a href="https://nodejs.org/">Node.js LTS</a> to be installed on your machine.</p>
+<p>This API token example uses a local proxy to connect Claude Desktop to the appliance.
+It requires <a href="https://nodejs.org/">Node.js LTS</a> on your computer.</p>
 <p><strong>1. Locate your Claude Desktop configuration:</strong></p>
 <p>Select your user profile, then <strong>Settings</strong>, then <strong>Developer</strong>. Clicking <strong>Edit</strong>
 will open <code>claude_desktop_config.json</code>.</p>
@@ -17756,11 +17966,12 @@ List devices with telnet enabled
 <p><strong>Cannot reach the MCP server:</strong></p>
 <ol>
 <li>Verify the MCP server is enabled in <strong>Settings → Integration → MCP Server</strong>.</li>
-<li>Ensure the API token is valid and has not been revoked.</li>
+<li>If you use an API token, check that it is valid. For OAuth, see <a href="#if-browser-sign-in-fails">If browser sign-in fails</a>.</li>
 </ol>
 <h3 id="api-errors">API Errors</h3>
 <p><strong>401 Unauthorized:</strong></p>
 <ul>
+<li>If you use browser sign-in, repeat the sign-in for your client. For API tokens, check the following:</li>
 <li>Verify your API token is correct.</li>
 <li>Check that the token has not been revoked.</li>
 <li>Ensure the token has sufficient permissions.</li>
@@ -17803,7 +18014,7 @@ required permissions and configure your AI client to use it.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 23, 2026 09:25:00 UTC">October 23, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 21:33:11 UTC">December 7, 2026</span>
   </span>
 
     
