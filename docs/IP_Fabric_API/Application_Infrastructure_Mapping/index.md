@@ -1,5 +1,5 @@
 ---
-description: Reference for the IP Fabric Application Infrastructure Mapping (AIM) API endpoints that ingest application data from CSV files or a JSON payload and calculate which network devices an application's flows traverse. One of three supported AIM ingestion methods.
+description: Reference for the IP Fabric Application Infrastructure Mapping (AIM) API endpoints that ingest application data from CSV files or a JSON payload and calculate which network devices and cloud constructs an application's flows traverse. One of three supported AIM ingestion methods.
 ---
 
 # Overview
@@ -32,10 +32,10 @@ independent groups:
   workloads, workload interfaces, and flows into a snapshot, either from
   uploaded CSV files or from a JSON request body.
 - **Path-lookup calculation** -- `POST /aim/flow-path-lookups/{snapshotId}`
-  calculates on demand which network devices the traffic of an application, or of
-  one specific flow, traverses.
+  calculates on demand which nodes (network devices and cloud constructs) the
+  traffic of an application, or of one specific flow, traverses.
 - **Data read** -- the AIM inventory tables return the ingested data and the
-  devices resulting from the calculation.
+  nodes resulting from the calculation.
 - **Integration connection test** -- the `.../verify` endpoints check that an
   external data provider used by ingestion method 1 is reachable and that its
   credentials are accepted.
@@ -47,11 +47,11 @@ independent groups:
     its origin -- retrieved from an external provider, created or imported in the
     Discovery Settings, or ingested through the import endpoint described here.
 
-!!! warning "The Devices inventory is populated only by the path-lookup calculation"
+!!! warning "The Nodes inventory is populated only by the path-lookup calculation"
 
-    No ingestion method fills the **Application Devices** table. Until a
+    No ingestion method fills the **Application Nodes** table. Until a
     path-lookup calculation has run for a flow, that table stays empty and
-    `devices` is `null` in the Applications inventory until at least one of the
+    `nodes` is `null` in the Applications inventory until at least one of the
     application's flows is calculated.
 
 Both AIM endpoints are asynchronous: each schedules a background job and returns a
@@ -79,7 +79,7 @@ Ingesting and calculating:
 - `/api/aim/import/{snapshotId}` -- a `POST` method to import AIM data, from CSV
   files or from a JSON payload.
 - `/api/aim/flow-path-lookups/{snapshotId}` -- a `POST` method to calculate which
-  devices the imported flows traverse.
+  nodes the imported flows traverse.
 
 Testing an external data provider integration:
 
@@ -98,8 +98,11 @@ Reading the inventorized data:
   workloads.
 - `/api/tables/inventory/applications/flows` -- a `POST` method to list flows and
   whether each one has been calculated.
-- `/api/tables/inventory/applications/devices` -- a `POST` method to list the
-  devices the flows traverse.
+- `/api/tables/inventory/applications/nodes` -- a `POST` method to list the
+  nodes the flows traverse: network devices and cloud constructs.
+- `/api/tables/inventory/applications/devices` -- **deprecated** in favor of the
+  Nodes table. The device-only predecessor; see
+  [Devices (Deprecated)](#devices-deprecated).
 
 !!! note "API paths are not version-prefixed"
 
@@ -710,10 +713,10 @@ is entered once and expected to stay.
 
 ## Calculate Flow Path Lookups
 
-Runs a path lookup for each selected flow and stores the network devices it
-traverses, making them visible in the **Application Devices** inventory table.
-Any AIM flow present in the snapshot can be calculated, regardless of which
-ingestion method produced it.
+Runs a path lookup for each selected flow and stores the nodes it traverses --
+network devices and cloud constructs -- making them visible in the
+**Application Nodes** inventory table. Any AIM flow present in the snapshot can
+be calculated, regardless of which ingestion method produced it.
 
 ```text
 POST /api/aim/flow-path-lookups/{snapshotId}
@@ -774,7 +777,7 @@ Applications and Flows tables respectively. See
     ```json
     {
       "flowId": "894",
-      "callbackUrl": "/inventory/applications/devices"
+      "callbackUrl": "/inventory/applications/nodes"
     }
     ```
 
@@ -784,7 +787,7 @@ Applications and Flows tables respectively. See
     curl -X POST 'https://{ipf_server}/api/aim/flow-path-lookups/{snapshotId}' \
       --header 'Content-Type: application/json' \
       --header 'X-API-Token: {api_token}' \
-      -d '{"flowId":"894","callbackUrl":"/inventory/applications/devices"}'
+      -d '{"flowId":"894","callbackUrl":"/inventory/applications/nodes"}'
     ```
 
 ### Response
@@ -993,16 +996,25 @@ field -- so treat any non-`204` response as a failed test.
 
 ## AIM Inventory Tables
 
-The ingested data is read back through four table endpoints. They share the same
-request and response shape and differ only in the columns they return.
+The ingested data is read back through four table endpoints, plus the deprecated
+Devices table. They share the same request and response shape and differ only in
+the columns they return.
 
 ```text
 POST /api/tables/inventory/applications
 POST /api/tables/inventory/applications/workloads
 POST /api/tables/inventory/applications/flows
-POST /api/tables/inventory/applications/devices
+POST /api/tables/inventory/applications/nodes
 Content-Type: application/json
 ```
+
+!!! warning "The Devices table is deprecated"
+
+    `/api/tables/inventory/applications/devices` has been superseded by
+    `/api/tables/inventory/applications/nodes`, which returns the same device
+    rows plus the cloud constructs a flow traverses. The Devices endpoint still
+    answers for existing clients, but it is no longer shown in the UI and will
+    be removed -- see [Devices (Deprecated)](#devices-deprecated).
 
 ### Common Request Body
 
@@ -1052,7 +1064,7 @@ Lists the applications in the snapshot. This is also where you obtain the numeri
 | `flows`           | `integer` | Number of flows belonging to the application.                                  |
 | `flowsCalculated` | `integer` | How many of those flows already have a path-lookup result.                     |
 | `workloads`       | `integer` | Number of workloads.                                                           |
-| `devices`         | `integer` | Number of flow and traversed-device pairs of the application's flows. `null` until at least one of its flows is calculated. |
+| `nodes`           | `integer` | Number of flow and traversed-node pairs of the application's flows -- devices and cloud constructs. `null` until at least one of its flows is calculated. |
 | `entrypoints`     | `string`  | Reserved for a future release; not populated yet.                              |
 | `createdAt`       | `integer` | Creation timestamp.                                                            |
 | `updatedAt`       | `integer` | Last change timestamp.                                                         |
@@ -1063,7 +1075,7 @@ Lists the applications in the snapshot. This is also where you obtain the numeri
 
     ```json
     {
-      "columns": ["id", "name", "externalId", "environment", "dataSourceName", "flows", "flowsCalculated", "workloads", "devices"],
+      "columns": ["id", "name", "externalId", "environment", "dataSourceName", "flows", "flowsCalculated", "workloads", "nodes"],
       "snapshot": "{snapshotId}",
       "pagination": { "limit": 50, "start": 0 },
       "sort": { "column": "name", "order": "asc" }
@@ -1076,7 +1088,7 @@ Lists the applications in the snapshot. This is also where you obtain the numeri
     curl -X POST 'https://{ipf_server}/api/tables/inventory/applications' \
       --header 'Content-Type: application/json' \
       --header 'X-API-Token: {api_token}' \
-      -d '{"columns":["id","name","externalId","flows","flowsCalculated","workloads","devices"],"snapshot":"{snapshotId}","pagination":{"limit":50,"start":0}}'
+      -d '{"columns":["id","name","externalId","flows","flowsCalculated","workloads","nodes"],"snapshot":"{snapshotId}","pagination":{"limit":50,"start":0}}'
     ```
 
     Example response:
@@ -1093,7 +1105,7 @@ Lists the applications in the snapshot. This is also where you obtain the numeri
           "flows": 1,
           "flowsCalculated": 1,
           "workloads": 1,
-          "devices": 1
+          "nodes": 1
         }
       ],
       "_meta": { "limit": 50, "start": 0, "count": 1, "size": 1, "snapshot": "{snapshotId}" }
@@ -1171,7 +1183,7 @@ the numeric `id` used as `flowId` when calculating a single flow.
 | `dstApplicationExternalId`     | `string`  | That application's `externalId`.                                                              |
 | `applicationFlow`              | `string`  | Both endpoints as one label, `source → destination`, by workload name or by IP address when the workload is unnamed. |
 | `pathLookupsCalculationStatus` | `boolean` | Whether this flow's path-lookup has been calculated.                                           |
-| `devices`                      | `integer` | Number of network devices this flow traverses. Empty until the path-lookup is calculated.      |
+| `nodes`                        | `integer` | Number of nodes this flow traverses -- network devices and cloud constructs. Empty until the path-lookup is calculated. |
 | `srcIp`                        | `string`  | Source IP address.                                                                            |
 | `dstIp`                        | `string`  | Destination IP address.                                                                       |
 | `srcPort`                      | `integer` | Source port.                                                                                  |
@@ -1186,7 +1198,7 @@ the numeric `id` used as `flowId` when calculating a single flow.
 
     ```json
     {
-      "columns": ["id", "srcWorkload", "dstWorkload", "srcApplicationName", "dstApplicationName", "srcIp", "dstIp", "srcPort", "dstPort", "protocol", "pathLookupsCalculationStatus", "devices"],
+      "columns": ["id", "srcWorkload", "dstWorkload", "srcApplicationName", "dstApplicationName", "srcIp", "dstIp", "srcPort", "dstPort", "protocol", "pathLookupsCalculationStatus", "nodes"],
       "filters": { "pathLookupsCalculationStatus": ["eq", false] },
       "snapshot": "{snapshotId}",
       "pagination": { "limit": 100, "start": 0 }
@@ -1210,75 +1222,91 @@ the numeric `id` used as `flowId` when calculating a single flow.
           "dstPort": 8080,
           "protocol": 6,
           "pathLookupsCalculationStatus": false,
-          "devices": null
+          "nodes": null
         }
       ],
       "_meta": { "limit": 100, "start": 0, "count": 1, "size": 1, "snapshot": "{snapshotId}" }
     }
     ```
 
-!!! info "`devices` separates a flow with no result from a genuine zero"
+!!! info "`nodes` separates a flow with no result from a genuine zero"
 
-    On this table `devices` is `null` while the flow has no path-lookup result,
+    On this table `nodes` is `null` while the flow has no path-lookup result,
     and a number once it has -- including a genuine `0` for a flow whose path
-    traverses no device. Use `pathLookupsCalculationStatus` to test whether the
-    calculation has run, not the device count.
+    traverses no node. Use `pathLookupsCalculationStatus` to test whether the
+    calculation has run, not the node count.
 
     The Applications table behaves the same way at application level: its
-    `devices` is `null` until at least one of the application's flows is
+    `nodes` is `null` until at least one of the application's flows is
     calculated, and a number -- possibly `0` -- afterwards.
 
-### Devices
+### Nodes
 
-Lists the network devices the calculated flows traverse. Populated only by the
-path-lookup calculation -- empty until it runs.
+Lists the nodes the calculated flows traverse -- the network devices IP Fabric
+has discovered and, where a flow crosses a cloud, the cloud constructs on its
+path. Populated only by the path-lookup calculation -- empty until it runs.
 
 | Column                     | Type     | Description                                                                                    |
 | :------------------------- | :------- | :--------------------------------------------------------------------------------------------- |
-| `id`                       | `string` | Numeric row ID of the flow-device pair.                                                        |
-| `hostname`                 | `string` | Device hostname.                                                                               |
-| `sn`                       | `string` | Unique serial number assigned by IP Fabric.                                                    |
-| `snHw`                     | `string` | Hardware serial number.                                                                        |
-| `flowId`                   | `string` | Numeric ID of the flow whose path traverses this device. Filter on it to list one flow's devices. |
+| `id`                       | `string` | Row ID of the `{flow, node}` pair, prefixed with the kind of node -- `device:1749` or `cloud:233`. Devices and cloud constructs are stored separately and number their rows independently, so the prefix is what keeps the ID unique across the table. |
+| `name`                     | `string` | Device hostname for an on-prem node; the resource name for a cloud node, or its resource ID when the resource is unnamed. |
+| `category`                 | `string` | `onPrem` or `cloud`.                                                                           |
+| `nodeType`                 | `string` | Device type for a device; construct type for a cloud node -- `vnic`, `subnet`, `peering`, `natGateway`, `internetAccess`, or `vm`. |
+| `uniqueId`                 | `string` | Serial number for a device; the cloud provider's resource ID for a cloud node.                  |
+| `sn`                       | `string` | Unique serial number assigned by IP Fabric. Device rows only -- empty for cloud constructs.     |
+| `flowId`                   | `string` | Numeric ID of the flow whose path traverses this node. Filter on it to list one flow's nodes.   |
 | `srcApplicationName`       | `string` | Application owning the flow's source workload.                                                 |
 | `srcApplicationExternalId` | `string` | That application's `externalId`.                                                               |
+| `srcApplicationId`         | `string` | That application's numeric `id`.                                                               |
 | `dstApplicationName`       | `string` | Application owning the flow's destination workload.                                            |
 | `dstApplicationExternalId` | `string` | That application's `externalId`.                                                               |
+| `dstApplicationId`         | `string` | That application's numeric `id`.                                                               |
 | `applicationFlow`          | `string` | Both endpoints as one label, `source → destination`, by workload name or by IP address when the workload is unnamed. |
-| `srcIp`                    | `string` | The flow's source IP address.                                                                  |
-| `dstIp`                    | `string` | The flow's destination IP address.                                                             |
-| `srcPort`                  | `integer`| The flow's source port.                                                                        |
-| `dstPort`                  | `integer`| The flow's destination port.                                                                   |
-| `protocol`                 | `integer`| The flow's IANA protocol number.                                                               |
-| `deviceId`                 | `string` | Internal device identifier.                                                                    |
-| `devLabels`                | array    | Device labels, when the labels feature is enabled.                                             |
+| `nodeLabels`               | array    | Node labels, when the labels feature is enabled -- device labels on a device row, cloud resource labels on a cloud row. |
 
-The flow's five-tuple -- `srcIp`, `dstIp`, `srcPort`, `dstPort`, and `protocol` --
-is carried here as well as on the Flows table, so a device row is enough to
-reconstruct the flow it belongs to.
+!!! note "An `internetAccess` node on Azure or GCP borrows the cloud network's identity"
 
-!!! note "Scoping devices to one application"
+    Azure and GCP model internet access as a property of the network rather
+    than as a resource of its own. `nodeType` stays `internetAccess`, but
+    `name`, `uniqueId`, and `nodeLabels` are those of the cloud network the
+    traffic leaves through.
 
-    A device is not owned by an application -- it is reached through a flow whose
+!!! warning "Take the flow's five-tuple and the cloud details from elsewhere"
+
+    The table carries further columns that exist only for the UI -- the flow's
+    `srcIp`, `dstIp`, `srcPort`, `dstPort`, and `protocol`, the internal
+    `deviceId`, `targetTable`, and `targetId`, and the cloud detail columns
+    `cloudProvider`, `cloudNetworkId`, `subnetId`, `routeTableId`,
+    `remoteCloudNetworkId`, `vmName`, `vmStatus`, `vmOsType`, `vmImage`, and
+    `availabilityZone`. They back the UI's links into the path-lookup diagram
+    and the cloud Explorer, are not part of the table's supported column set,
+    and are not guaranteed to stay.
+
+    Read the five-tuple from the [Flows](#flows) table and join on `flowId`;
+    read construct details from the cloud inventory tables.
+
+!!! note "Scoping nodes to one application"
+
+    A node is not owned by an application -- it is reached through a flow whose
     source **or** destination workload belongs to one. Match both sides with an
-    `or` filter, as below. Rows represent `{flow, device}` pairs, so a device
-    repeats once per traversing flow; de-duplicate on `sn` for a unique device
-    list.
+    `or` filter, as below. Rows represent `{flow, node}` pairs, so a node
+    repeats once per traversing flow; de-duplicate on `uniqueId` for a unique
+    node list.
 
-!!! example "List Devices of One Application"
+!!! example "List Nodes of One Application"
 
     Sample payload:
 
     ```json
     {
-      "columns": ["id", "hostname", "sn", "snHw", "flowId", "srcApplicationName", "dstApplicationName", "applicationFlow"],
+      "columns": ["id", "name", "category", "nodeType", "uniqueId", "flowId", "srcApplicationName", "dstApplicationName", "applicationFlow"],
       "filters": { "or": [
         { "srcApplicationName": ["eq", "Frontend Service"] },
         { "dstApplicationName": ["eq", "Frontend Service"] }
       ]},
       "snapshot": "{snapshotId}",
       "pagination": { "limit": 200, "start": 0 },
-      "sort": { "column": "hostname", "order": "asc" }
+      "sort": { "column": "name", "order": "asc" }
     }
     ```
 
@@ -1288,35 +1316,98 @@ reconstruct the flow it belongs to.
     {
       "data": [
         {
-          "id": "1749",
-          "hostname": "SW-CORE-01",
-          "sn": "SN12345678",
-          "snHw": "SN12345678",
+          "id": "device:1749",
+          "name": "SW-CORE-01",
+          "category": "onPrem",
+          "nodeType": "switch",
+          "uniqueId": "SN12345678",
+          "flowId": "894",
+          "srcApplicationName": "Frontend Service",
+          "dstApplicationName": "Backend API",
+          "applicationFlow": "web-server-01 → api-server-01"
+        },
+        {
+          "id": "cloud:233",
+          "name": "subnet-app-eu-west-1a",
+          "category": "cloud",
+          "nodeType": "subnet",
+          "uniqueId": "subnet-0a1b2c3d4e5f67890",
           "flowId": "894",
           "srcApplicationName": "Frontend Service",
           "dstApplicationName": "Backend API",
           "applicationFlow": "web-server-01 → api-server-01"
         }
       ],
-      "_meta": { "limit": 200, "start": 0, "count": 1, "size": 1, "snapshot": "{snapshotId}" }
+      "_meta": { "limit": 200, "start": 0, "count": 2, "size": 2, "snapshot": "{snapshotId}" }
     }
     ```
 
-!!! tip "Listing the devices of one flow"
+!!! tip "Listing the nodes of one flow"
 
     Filter on `flowId` instead of the application names:
     `"filters": { "flowId": ["eq", "894"] }`. This is the filter the Flows
-    table's own device count links on, and it is exact -- the `applicationFlow`
+    table's own node count links on, and it is exact -- the `applicationFlow`
     workload pair is not unique per flow.
+
+### Devices (Deprecated)
+
+```text
+POST /api/tables/inventory/applications/devices
+```
+
+The device-only predecessor of the [Nodes](#nodes) table, kept for existing
+clients. It returns the same rows as the Nodes table minus the cloud
+constructs, so a flow whose path crosses a cloud is reported only in part. It
+is no longer reachable in the UI and will be removed in a future release --
+move to `/api/tables/inventory/applications/nodes`.
+
+| Column                     | Type     | Description                                                                                                          |
+| :------------------------- | :------- | :------------------------------------------------------------------------------------------------------------------- |
+| `id`                       | `string` | Numeric row ID of the flow-device pair.                                                                              |
+| `hostname`                 | `string` | Device hostname.                                                                                                     |
+| `sn`                       | `string` | Unique serial number assigned by IP Fabric.                                                                          |
+| `snHw`                     | `string` | Hardware serial number.                                                                                              |
+| `flowId`                   | `string` | Numeric ID of the flow whose path traverses this device. Filter on it to list one flow's devices.                    |
+| `srcApplicationName`       | `string` | Application owning the flow's source workload.                                                                       |
+| `srcApplicationExternalId` | `string` | That application's `externalId`.                                                                                     |
+| `srcApplicationId`         | `string` | That application's numeric `id`.                                                                                     |
+| `dstApplicationName`       | `string` | Application owning the flow's destination workload.                                                                  |
+| `dstApplicationExternalId` | `string` | That application's `externalId`.                                                                                     |
+| `dstApplicationId`         | `string` | That application's numeric `id`.                                                                                     |
+| `applicationFlow`          | `string` | Both endpoints as one label, `source → destination`, by workload name or by IP address when the workload is unnamed. |
+| `srcIp`                    | `string` | The flow's source IP address.                                                                                        |
+| `dstIp`                    | `string` | The flow's destination IP address.                                                                                   |
+| `srcPort`                  | `integer`| The flow's source port.                                                                                              |
+| `dstPort`                  | `integer`| The flow's destination port.                                                                                         |
+| `protocol`                 | `integer`| The flow's IANA protocol number.                                                                                     |
+| `deviceId`                 | `string` | Internal device identifier.                                                                                          |
+| `devLabels`                | array    | Device labels, when the labels feature is enabled.                                                                   |
+
+Migrating a client to the Nodes table:
+
+| Devices column               | On the Nodes table                                                                   |
+| :--------------------------- | :----------------------------------------------------------------------------------- |
+| `id`                         | `id`, prefixed with the kind of node -- `device:1749`.                               |
+| `hostname`                   | `name`, which also carries the resource name of a cloud node.                        |
+| `sn`                         | `sn`, unchanged, or `uniqueId` to cover cloud nodes as well.                         |
+| `snHw`                       | No equivalent. Read it from the Device Inventory, matching on `sn`.                  |
+| `srcIp`, `dstIp`, `srcPort`, `dstPort`, `protocol` | Read them from the [Flows](#flows) table and join on `flowId`. |
+| `devLabels`                  | `nodeLabels`, which also carries the labels of a cloud node.                         |
+| everything else              | Same column name and meaning.                                                        |
+
+Filtering the Nodes table with `"category": ["eq", "onPrem"]` narrows it to
+on-prem devices. It is not an exact equivalent of this table: a device IP
+Fabric discovered inside a cloud is reported as `cloud` on the Nodes table,
+while it is an ordinary row here.
 
 ### Response Codes
 
-Common to all four table endpoints:
+Common to all the table endpoints above:
 
 | Code  | Meaning                                                                     |
 | :---- | :-------------------------------------------------------------------------- |
 | `200` | Success.                                                                    |
-| `400` | Invalid body -- unknown column, malformed filter, or missing `snapshot`.     |
+| `400` | Invalid body -- unknown column, malformed filter, or missing `snapshot`.    |
 | `401` | Unauthorized.                                                               |
 | `403` | Missing RBAC permissions or no AIM license.                                 |
 | `500` | Internal server error.                                                      |
