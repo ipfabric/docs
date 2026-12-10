@@ -1,0 +1,32 @@
+[Unit]
+Description=Azure Relay listener for IP Fabric MCP (azbridge)
+After=network-online.target nginx.service
+Wants=network-online.target
+StartLimitIntervalSec=180
+StartLimitBurst=3
+ConditionFileNotEmpty=/etc/ipf-mcp-relay/client.env
+ConditionFileNotEmpty=/etc/credstore.encrypted/ipf-mcp-relay-secret
+
+[Service]
+Type=simple
+DynamicUser=yes
+EnvironmentFile=/etc/ipf-mcp-relay/relay.env
+EnvironmentFile=/etc/ipf-mcp-relay/client.env
+LoadCredentialEncrypted=listener-secret:/etc/credstore.encrypted/ipf-mcp-relay-secret
+ExecStart=/opt/ipf-mcp-relay/start-listener
+RuntimeDirectory=ipf-mcp-relay
+RuntimeDirectoryMode=0700
+Environment=HOME=/run/ipf-mcp-relay
+WorkingDirectory=/run/ipf-mcp-relay
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+Restart=always
+RestartSec=15s
+
+[Install]
+WantedBy=multi-user.target

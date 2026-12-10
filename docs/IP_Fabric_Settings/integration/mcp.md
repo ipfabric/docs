@@ -26,7 +26,8 @@ assistants can use to answer your network-related questions.
 - **MCP Server Terms & Conditions** accepted and the server enabled in the IP Fabric UI (see
   [Step 1](#step-1-enable-the-mcp-server-in-ip-fabric) below)
 - An MCP client: this guide covers browser sign-in for Codex, Claude Code, and Claude Desktop,
-  and API token setup for Claude Desktop and VS Code with GitHub Copilot.
+  and API token setup for Claude Desktop and VS Code with GitHub Copilot. For Microsoft 365
+  Copilot, see [Connect Microsoft 365 Copilot to IP Fabric](Microsoft_365_Copilot/index.md).
 
 ## Security Considerations
 
@@ -272,6 +273,12 @@ will open `claude_desktop_config.json`.
 
     If you encounter JSON validation errors, disable JSON validation in VS Code settings: search for
     **JSON > Validate: Enable** and uncheck it.
+
+### Microsoft 365 Copilot
+
+Microsoft 365 Copilot runs in the Microsoft cloud and cannot reach a private appliance directly.
+To connect it through Azure Relay, see
+[Connect Microsoft 365 Copilot to IP Fabric](Microsoft_365_Copilot/index.md).
 
 ## Step 4 — Use the MCP Server
 
