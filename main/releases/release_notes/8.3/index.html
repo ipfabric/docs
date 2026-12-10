@@ -9923,6 +9923,17 @@ here.
 </li>
         
           <li class="md-nav__item">
+  <a href="#application-infrastructure-mapping-aim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application Infrastructure Mapping (AIM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#vendor-support" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -16829,6 +16840,17 @@ here.
 </li>
         
           <li class="md-nav__item">
+  <a href="#application-infrastructure-mapping-aim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application Infrastructure Mapping (AIM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#vendor-support" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -17017,7 +17039,7 @@ following key combinations:</p>
 </div>
 <h2 id="v830-december-8th-2026-preview">v8.3.0 (December 8<sup>th</sup>, 2026; Preview)</h2>
 <div class="highlight"><pre><span></span><code>SHA256 (ipfabric-update-8-3-0+1.tar.zst.sig) = c77bbe8ccf73203d8995a6b41fd408df33b4f12b5d24debce9a6122422336263
-MD5 (ipfabric-update-8-3-0+1.tar.zst.sig) = 6ac3b483c70adac86ad69626bd036cf0 
+MD5 (ipfabric-update-8-3-0+1.tar.zst.sig) = 6ac3b483c70adac86ad69626bd036cf0
 </code></pre></div>
 <h3 id="improvements">Improvements</h3>
 <h4 id="mcp-server-sign-in">MCP Server Sign-In</h4>
@@ -17029,6 +17051,13 @@ bridge. Ask your administrator to add the <code>mcp</code> policy to your role b
 An agent in Microsoft 365 Copilot Chat answers network questions through the MCP server, and each
 user connects with their own API token. The appliance needs no inbound access, because it connects
 out to Azure Relay.</p>
+<h4 id="application-infrastructure-mapping-aim">Application Infrastructure Mapping (AIM)</h4>
+<p>The <strong>Devices</strong> tab of the Applications inventory is now <strong>Nodes</strong>. Alongside the network
+devices a flow’s path lookup traverses, it lists the cloud constructs on the path – vNICs,
+subnets, peerings, NAT gateways, internet access and VMs – and the Applications and Flows
+tables count nodes instead of devices. The <code>/tables/inventory/applications/devices</code> API
+endpoint is deprecated in favor of <code>/tables/inventory/applications/nodes</code>; see
+<a href="../../../IP_Fabric_API/Application_Infrastructure_Mapping/#nodes">Nodes</a>.</p>
 <h4 id="vendor-support">Vendor Support</h4>
 <p><strong>Aruba Central</strong></p>
 <p>IP Fabric extends discovery of AOS-CX switches, AOS-S switches, gateways and
@@ -17154,7 +17183,7 @@ apply to Aruba devices discovered over SSH:</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 17:02:50 UTC">December 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 17:32:57 UTC">December 10, 2026</span>
   </span>
 
     
