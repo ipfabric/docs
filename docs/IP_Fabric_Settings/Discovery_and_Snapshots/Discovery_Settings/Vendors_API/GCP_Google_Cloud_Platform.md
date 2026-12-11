@@ -146,6 +146,12 @@ IP Fabric version 8.2 and above also requires:
 
        The Service Usage API must be enabled in the project that hosts the service account, and the role must include `serviceusage.services.list` (also included in the predefined role `roles/serviceusage.serviceUsageViewer`). If the Service Usage API is not available, IP Fabric falls back to the previous behavior and sends all requests.
 
+   IP Fabric version 8.3 and above also requires this permission for Cloud Interconnect discovery:
+
+   ```
+   compute.interconnects.list
+   ```
+
    ![Create a role](../../../../images/settings/discovery-snapshots/settings-discovery-snapshots_createArole.webp)
 
 ## How To Generate a Private Key for Your GCP Service Account
@@ -220,3 +226,4 @@ IP Fabric version 8.2 and above also requires:
 ## What Counts Against IP Fabric License
 
 See [Licensing -- GCP](../../../../overview/licensing.md#gcp).
+
