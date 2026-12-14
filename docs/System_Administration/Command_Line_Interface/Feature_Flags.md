@@ -302,9 +302,12 @@ Path lookup has changed significantly in the NCM. The following cloud constructs
 - Virtual NIC (network interface)
 - Subnet
 - Peering
+- NAT Gateway / Cloud NAT
+- Internet Gateway / Internet access
 
 ![New Cloud Model -- Path Lookup](../../images/diagrams/diagrams_pathlookup-new-cloud-model.webp)
 
+Since `8.3`, internet access and NAT are modeled as native constructs in the New Cloud Model (NCM) for AWS, Azure, and GCP. Path lookup now shows which construct handles the traffic and how it's translated, giving an accurate end-to-end view of both internet-bound and private NAT paths.
 
 #### Technology Tables
 
