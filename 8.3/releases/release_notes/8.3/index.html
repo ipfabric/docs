@@ -9942,6 +9942,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#vendor-support" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -16887,6 +16898,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#vendor-support" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -17102,6 +17124,21 @@ subnets, peerings, NAT gateways, internet access and VMs – and the Application
 tables count nodes instead of devices. The <code>/tables/inventory/applications/devices</code> API
 endpoint is deprecated in favor of <code>/tables/inventory/applications/nodes</code>; see
 <a href="../../../IP_Fabric_API/Application_Infrastructure_Mapping/#nodes">Nodes</a>.</p>
+<h4 id="cloud">Cloud</h4>
+<p><strong>Internet Access and NAT Gateways in the New Cloud Model</strong></p>
+<p>With the <a href="../../../System_Administration/Command_Line_Interface/Feature_Flags/#new-cloud-model">New Cloud Model</a> (enabled by default since <code>8.2</code>), path lookup now resolves traffic to and from the internet and shows the resulting NAT translation:</p>
+<ul>
+<li><strong>AWS</strong> – Internet and NAT Gateways, including zonal affinity for regional NAT Gateways.</li>
+<li><strong>Azure</strong> – NAT Gateways, instance-level public IPs, and default outbound access.</li>
+<li><strong>GCP</strong> – Cloud NAT and instance-level public IPs.</li>
+</ul>
+<p>AWS Internet Gateways appear as explicit hops in the path. Azure and GCP have no equivalent resource, so their internet egress is represented as a generic <strong>Internet access</strong> hop.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../images/diagrams/diagrams_pathlookup-internet-access.webp" data-desc-position="bottom"><img alt="New Cloud Model -- Internet Access" src="../../../images/diagrams/diagrams_pathlookup-internet-access.webp"></a></p>
+<div class="admonition warning">
+<p class="admonition-title">Not Yet Supported</p>
+<p>Outbound connectivity through Azure Load Balancer is not yet modeled.</p>
+</div>
+<p>See <a href="../../../System_Administration/Command_Line_Interface/Feature_Flags/#new-cloud-model">Feature Flags</a> for details.</p>
 <h4 id="vendor-support">Vendor Support</h4>
 <p><strong>Aruba Central</strong></p>
 <p>IP Fabric extends discovery of AOS-CX switches, AOS-S switches, gateways and
@@ -17192,6 +17229,59 @@ apply to Aruba devices discovered over SSH:</p>
 <p class="admonition-title">Disabled by Default</p>
 <p>To enable it, set the <code>ENABLE_DISCOVERY_DEVICES_CISCO_MDS</code> feature flag. See <a href="../../../System_Administration/Command_Line_Interface/Feature_Flags/#cisco-mds-discovery">Feature Flags</a> for details.</p>
 </div>
+<p><strong>Huawei VRP</strong></p>
+<p>IP Fabric extends discovery of Huawei VRP devices – S-series campus switches,
+AR routers and NetEngine routers. Coverage now includes:</p>
+<ul>
+<li><strong>Power supplies and fans</strong> – the state of each power supply and fan, per
+  stack member.</li>
+<li><strong>Part numbers</strong> – S-series power supply modules now show their model and
+  serial number from the electronic label instead of the generic <code>POWER</code>.
+  Fans keep the generic name, because the switches do not expose an electronic
+  label for them.</li>
+<li><strong>IPsec</strong> – IKE peers, IKE and IPsec proposals, IPsec profiles and policies
+  are now shown in the IPsec tunnels and gateways tables. A configured tunnel
+  without a security association (SA) is shown as down.</li>
+<li><strong>Policy-based routing (PBR)</strong> – IPv4 traffic policies (MQC) applied
+  inbound on an interface, with a traffic classifier that matches one ACL and a
+  traffic behavior that redirects to one next hop (<code>redirect ip-nexthop</code>) or
+  denies the traffic.</li>
+<li><strong>ACL</strong> – IPv4, IPv6 and Layer-2 ACLs and their <code>traffic-filter</code> bindings on
+  interfaces, VLANs and globally.</li>
+<li><strong>BGP advertised routes</strong> – routes advertised to each BGP peer, in the
+  public network, in VPN instances and for IPv6.</li>
+<li><strong>PPPoE sessions</strong> – PPPoE server sessions with their packet counters.</li>
+<li><strong>Prefix lists and route policies</strong> – IPv4 and IPv6 IP prefix lists, and
+  route policies in the route maps table.</li>
+<li><strong>License</strong> – installed licenses.</li>
+<li><strong>IPv6</strong> – IPv6 addresses on L3 interfaces, the IPv6 routing table (public
+  network and VPN instances), IPv6 route summary, the IPv6 neighbor discovery
+  table and IPv6 BGP peers.</li>
+</ul>
+<p>What this means for path lookup:</p>
+<ul>
+<li>Path lookup now evaluates Huawei ACL bindings (<code>traffic-filter</code>), so traffic
+  can be dropped by a Huawei device.</li>
+<li>Path lookup now follows Huawei PBR redirects and PBR deny.</li>
+<li>IPv6 path lookup now works through Huawei devices.</li>
+</ul>
+<p>Known limitations:</p>
+<ul>
+<li>PBR – only IPv4, only policies applied inbound on an interface, one ACL per
+  classifier and one next hop per behavior. Policies with only QoS actions
+  (for example <code>remark</code> or <code>car</code>) are ignored. A policy with any other
+  unsupported clause is left out as a whole and reported as a discovery error,
+  so path lookup routes that traffic normally.</li>
+<li>ACL – a binding that combines a Layer-2 and a Layer-3 ACL in one
+  <code>traffic-filter</code> command, a binding of a single ACL rule, and a binding that
+  the device failed to apply are not modelled. They are reported as discovery
+  errors, and path lookup does not filter that traffic.</li>
+<li>Prefix lists – when an IPv4 and an IPv6 prefix list have the same name, only
+  the IPv4 rules are stored.</li>
+<li>BGP advertised routes – peers in the <code>_public_</code> VPN instance are skipped and
+  reported as discovery errors.</li>
+</ul>
+<p>See <a href="https://matrix.ipfabric.io/">Feature Matrix</a> for details.</p>
 <h3 id="experimental-features">Experimental Features</h3>
 <h4 id="cisco-mds-discovery">Cisco MDS Discovery</h4>
 <p>Cisco MDS Discovery is disabled by default. To enable it, see <a href="../../../System_Administration/Command_Line_Interface/Feature_Flags/#cisco-mds-discovery">Feature Flags</a>.</p>
@@ -17227,7 +17317,7 @@ apply to Aruba devices discovered over SSH:</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 21:14:22 UTC">December 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 10:18:43 UTC">December 15, 2026</span>
   </span>
 
     
