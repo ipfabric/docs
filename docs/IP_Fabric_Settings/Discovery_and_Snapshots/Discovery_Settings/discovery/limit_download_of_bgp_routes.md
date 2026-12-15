@@ -36,6 +36,7 @@ Currently supported vendors:
 - IPv6
   - Arista (EOS)
   - Cisco (ACI, IOS, IOS-XE, IOS-XR, NX-OS)
+  - Huawei (VRP)
   - Juniper (JunOS)
   - Nokia (TiMOS)
 
