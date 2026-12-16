@@ -28,6 +28,7 @@ vendor):
 - [Forcepoint](../../IP_Fabric_Settings/Discovery_and_Snapshots/Discovery_Settings/Vendors_API/forcepoint.md)
 - [Google Cloud Platform](../../IP_Fabric_Settings/Discovery_and_Snapshots/Discovery_Settings/Vendors_API/GCP_Google_Cloud_Platform.md)
 - [Juniper Mist](../../IP_Fabric_Settings/Discovery_and_Snapshots/Discovery_Settings/Vendors_API/juniper_mist.md)
+- [Keysight Vision](../../IP_Fabric_Settings/Discovery_and_Snapshots/Discovery_Settings/Vendors_API/Keysight_Vision.md)
 - [Meraki REST](../../IP_Fabric_Settings/Discovery_and_Snapshots/Discovery_Settings/Vendors_API/Cisco_Meraki.md)
 - [Prisma](../../IP_Fabric_Settings/Discovery_and_Snapshots/Discovery_Settings/Vendors_API/PaloAlto_Prisma.md)
 - [Ruckus Virtual SmartZone](../../IP_Fabric_Settings/Discovery_and_Snapshots/Discovery_Settings/Vendors_API/Ruckus_Virtual_SmartZone.md)

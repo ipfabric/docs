@@ -447,6 +447,22 @@ sudo systemctl restart ipf-appliance
 
 Without this flag, discovery rejects a Cisco MDS as an unsupported device (`Unsupported Cisco NX-OS device! (MDS)`), as in earlier versions.
 
+### Keysight Vision Discovery
+
+Since `8.4`, you can discover Keysight Vision network packet brokers through their Web API (see [Keysight Vision](../../IP_Fabric_Settings/Discovery_and_Snapshots/Discovery_Settings/Vendors_API/Keysight_Vision.md)). Add the following line to the `global` environment file `/etc/default/ipf-appliance-local`:
+
+```
+ENABLE_DISCOVERY_DEVICES_KEYSIGHT=true
+```
+
+After updating the environment file, run the following command to restart IP Fabric:
+
+```
+sudo systemctl restart ipf-appliance
+```
+
+Without this flag, the `Keysight Vision` type is not offered in **Vendors API** settings, and existing Keysight Vision settings are skipped during discovery.
+
 ## Deprecated Feature Flags
 
 ### Aruba Central Discovery (Removed in `8.3`)

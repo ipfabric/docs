@@ -19,6 +19,7 @@ Type**):
 - [Forcepoint](forcepoint.md)
 - [Google Cloud Platform](GCP_Google_Cloud_Platform.md)
 - [Juniper Mist](juniper_mist.md)
+- [Keysight Vision](Keysight_Vision.md)
 - [Meraki REST](Cisco_Meraki.md)
 - [Prisma](PaloAlto_Prisma.md)
 - [Ruckus Virtual SmartZone](Ruckus_Virtual_SmartZone.md)
