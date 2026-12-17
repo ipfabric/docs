@@ -379,22 +379,6 @@ ENABLE_WLC_FAST_DISCOVERY=false
 
 In `8.1`, this feature is disabled by default. To enable it, set `ENABLE_WLC_FAST_DISCOVERY=true` in the same file.
 
-### ZPE Nodegrid Discovery
-
-Since `8.1`, you can discover ZPE Nodegrid devices. Add the following line to the `global` environment file `/etc/default/ipf-appliance-local`:
-
-```
-ENABLE_DISCOVERY_DEVICES_ZPE=true
-```
-
-After updating the environment file, run the following command to restart the IP Fabric application:
-
-```
-sudo systemctl restart ipf-appliance
-```
-
-Without this flag, IP Fabric does not send the ZPE version command during discovery. Nodegrid devices are not identified or discovered.
-
 ### Labels
 
 Since `8.1`, you can tag devices and L2 interfaces with labels. Use them as columns and filters across technology tables and intent checks. See [Labels](../../IP_Fabric_Settings/Discovery_Data_Enrichment/index.md) for details.
@@ -464,6 +448,12 @@ sudo systemctl restart ipf-appliance
 Without this flag, the `Keysight Vision` type is not offered in **Vendors API** settings, and existing Keysight Vision settings are skipped during discovery.
 
 ## Deprecated Feature Flags
+
+### ZPE Nodegrid Discovery (Removed in `8.4`)
+
+In `8.1` through `8.3`, discovery of ZPE Nodegrid devices was enabled by the `ENABLE_DISCOVERY_DEVICES_ZPE` feature flag. Since `8.4`, IP Fabric always sends the ZPE version command during discovery, so Nodegrid devices are identified and discovered without any additional configuration.
+
+**This feature was permanently added to the product in the `8.4` release.**
 
 ### Aruba Central Discovery (Removed in `8.3`)
 
