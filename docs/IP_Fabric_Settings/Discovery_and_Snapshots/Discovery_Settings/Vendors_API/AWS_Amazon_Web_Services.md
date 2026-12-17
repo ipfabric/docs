@@ -37,13 +37,13 @@ We provide two policy options. Both grant access to all required endpoints.
 ### Policy Options
 
 - **Simplified policy**
-  - File: [IAM-policy-IPF_simplified_8.1_or_newer.json](aws/IAM-policy-IPF_simplified_8.1_or_newer.json)
+  - File: [IAM-policy-IPF_simplified_8.3_or_newer.json](aws/IAM-policy-IPF_simplified_8.3_or_newer.json)
   - Uses wildcard action matching
   - Easier to maintain
   - Compatible with all supported versions
 
 - **Granular policy**
-  - File: [IAM-policy-IPF_8.1-full.json](aws/IAM-policy-IPF_8.1-full.json)
+  - File: [IAM-policy-IPF_8.3-full.json](aws/IAM-policy-IPF_8.3-full.json)
   - Lists all individual AWS actions explicitly
   - Suitable for environments requiring strict permission control
 
@@ -51,7 +51,7 @@ We provide two policy options. Both grant access to all required endpoints.
 
     - If you are deploying AWS discovery for the first time --> Use policy that follows **best practices in your environment**.
 
-    - If you are already using the **simplified policy** -->  **No action is required**.
+    - If you are using an older **simplified policy** (earlier than `8.3`) --> **You must update** to the latest simplified policy version.
 
     - If you are using an older **granular policy** --> **You must update** to the latest granular policy version.
 
