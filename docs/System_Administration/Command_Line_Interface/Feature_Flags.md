@@ -101,20 +101,6 @@ Since `6.5`, Nokia SROS (Service Router Operating System) devices can be discove
 ```
 ENABLE_DISCOVERY_DEVICES_NOKIA=true
 ```
-### Opengear ACM/CM/OM Support
-
-Since `7.0`, Opengear ACM/CM/OM devices can be discovered by adding the following line to the `global` environment file `/etc/default/ipf-appliance-local`:
-
-```
-ENABLE_DISCOVERY_DEVICES_OPENGEAR_OM_CM_ACM=true
-```
-
-After updating the Environment file, restart the IP Fabric application:
-
-```
-sudo systemctl restart ipf-appliance
-```
-
 ### Extensions
 
 Since `7.0`, Extensions can be enabled by adding the following line to the `global` environment file `/etc/default/ipf-appliance-local`:
@@ -448,6 +434,12 @@ sudo systemctl restart ipf-appliance
 Without this flag, the `Keysight Vision` type is not offered in **Vendors API** settings, and existing Keysight Vision settings are skipped during discovery.
 
 ## Deprecated Feature Flags
+
+### Opengear ACM/CM/OM Support (Removed in `8.4`)
+
+In `7.0` through `8.3`, discovery of Opengear ACM, CM and OM console servers was enabled by the `ENABLE_DISCOVERY_DEVICES_OPENGEAR_OM_CM_ACM` feature flag. Since `8.4`, these devices are identified and discovered without any additional configuration, as Opengear IM devices already were.
+
+**This feature was permanently added to the product in the `8.4` release.**
 
 ### ZPE Nodegrid Discovery (Removed in `8.4`)
 
