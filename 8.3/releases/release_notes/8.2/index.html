@@ -17924,24 +17924,30 @@ MD5 (ESXi8.0-ipfabric-8-2-9+0.ova) = 5c93244db0f0bc470a485904d0854754
 <ul>
 <li>Fixed discovery workers that kept running after a discovery was stopped.</li>
 <li>Fixed an empty connectivity report and summary of issues caused by empty <code>vTask</code>, <code>vDns</code> and <code>vErrorReports</code> data in the snapshot.</li>
-<li>Cisco Viptela (SD-WAN) fixes:
-    - Fixed DNS jobs re-appearing in Tasker and filling the logs during discovery.
-    - Fixed pagination in combined discovery, which caused <code>SSH client has not received any data</code> command timeouts when <code>terminal length 0</code> is not authorized.
-    - Fixed the OMP route result mapping error <code>not a valid IPv4 or IPv6 address: undefined</code>.</li>
+<li>Cisco Viptela (SD-WAN) fixes:<ul>
+<li>Fixed DNS jobs re-appearing in Tasker and filling the logs during discovery.</li>
+<li>Fixed pagination in combined discovery, which caused <code>SSH client has not received any data</code> command timeouts when <code>terminal length 0</code> is not authorized.</li>
+<li>Fixed the OMP route result mapping error <code>not a valid IPv4 or IPv6 address: undefined</code>.</li>
+</ul>
+</li>
 <li>Fixed D-Link discovery hanging on <code>show ports description</code> with pagination enabled.</li>
 </ul>
 <h4 id="cloud-discovery">Cloud Discovery</h4>
 <ul>
-<li>GCP fixes:
-    - Fixed discovery slowing down or getting stuck on the <code>gcp-collector</code> job.
-    - Fixed discovery getting stuck when GCP credentials are invalid or expired.</li>
+<li>GCP fixes:<ul>
+<li>Fixed discovery slowing down or getting stuck on the <code>gcp-collector</code> job.</li>
+<li>Fixed discovery getting stuck when GCP credentials are invalid or expired.</li>
+</ul>
+</li>
 <li>Fixed AWS Application Load Balancers without a node in an enabled availability zone losing all routes with <code>Cannot find the network interface for the ELB</code>.</li>
 </ul>
 <h4 id="parsing">Parsing</h4>
 <ul>
-<li>Juniper fixes:
-    - Fixed time values with a day or week prefix (for example, <code>1d 0:43:26</code>) being parsed without the <code>hh:mm:ss</code> part, which reported a BGP peer <code>currStateTime</code> of <code>86400</code>.
-    - Fixed PIM neighbors inside a routing instance not being collected.</li>
+<li>Juniper fixes:<ul>
+<li>Fixed time values with a day or week prefix (for example, <code>1d 0:43:26</code>) being parsed without the <code>hh:mm:ss</code> part, which reported a BGP peer <code>currStateTime</code> of <code>86400</code>.</li>
+<li>Fixed PIM neighbors inside a routing instance not being collected.</li>
+</ul>
+</li>
 <li>Fixed Cisco Meraki discovery failing with <code>Unrecognized key: "switchNumber"</code> after a change in the Meraki API response; switch stacks, link aggregations, STP and group policies now ignore unknown API fields.</li>
 </ul>
 <h4 id="configuration-management">Configuration Management</h4>
@@ -17962,16 +17968,20 @@ MD5 (ESXi8.0-ipfabric-8-2-9+0.ova) = 5c93244db0f0bc470a485904d0854754
 </ul>
 <h4 id="cloud-discovery_1">Cloud Discovery</h4>
 <ul>
-<li>AWS fixes:
-    - Fixed the AWS organization hierarchy never being loaded when the management account is configured as an IAM user without assume roles.
-    - Fixed AWS discovery hanging when assumed-role credential renewal is queued behind a large call backlog.</li>
+<li>AWS fixes:<ul>
+<li>Fixed the AWS organization hierarchy never being loaded when the management account is configured as an IAM user without assume roles.</li>
+<li>Fixed AWS discovery hanging when assumed-role credential renewal is queued behind a large call backlog.</li>
+</ul>
+</li>
 <li>Fixed the GCP <code>403</code> <code>The caller does not have permission</code> error missing from the summary of issues for <code>searchAllResources</code>.</li>
 </ul>
 <h4 id="discovery-parsing">Discovery &amp; Parsing</h4>
 <ul>
-<li>Cisco FTD fixes:
-    - Fixed the <code>showInterfaces</code> discovery error <code>tunnel.vrf is required</code>.
-    - Fixed the <code>l2Interfaces</code> discovery error <code>state.l2 must be one of [up, down, unknown]</code>.</li>
+<li>Cisco FTD fixes:<ul>
+<li>Fixed the <code>showInterfaces</code> discovery error <code>tunnel.vrf is required</code>.</li>
+<li>Fixed the <code>l2Interfaces</code> discovery error <code>state.l2 must be one of [up, down, unknown]</code>.</li>
+</ul>
+</li>
 <li>Fixed the <code>sflow</code> discovery error <code>validation failed at sources.ipv6Addr</code> on Arista EOS devices.</li>
 <li>Fixed the <code>commands/fortinet/_fortigate/diagnoseVpn/tunnelList</code> command failing for FortiOS 8.0.</li>
 <li>Fixed missing SNMPv3 trap destinations on Check Point devices.</li>
@@ -18005,16 +18015,20 @@ MD5 (ESXi8.0-ipfabric-8-2-9+0.ova) = 5c93244db0f0bc470a485904d0854754
 </ul>
 <h4 id="cloud-discovery_2">Cloud Discovery</h4>
 <ul>
-<li>AWS fixes:
-    - Fixed AWS discovery to load the organization hierarchy once per organization and to retry when the Organizations API throttles requests.
-    - Fixed AWS resources discovered by a slug without Organizations access not being linked to the resource hierarchy.</li>
+<li>AWS fixes:<ul>
+<li>Fixed AWS discovery to load the organization hierarchy once per organization and to retry when the Organizations API throttles requests.</li>
+<li>Fixed AWS resources discovered by a slug without Organizations access not being linked to the resource hierarchy.</li>
+</ul>
+</li>
 <li>Fixed the <code>Forwarding error</code> on GCP routers.</li>
 </ul>
 <h4 id="discovery-parsing_1">Discovery &amp; Parsing</h4>
 <ul>
-<li>Cisco NX-OS fixes:
-    - Fixed the BGP summary discovery error <code>IPv6 address "0"</code> and the <code>Missing BGP summary info</code> error.
-    - Fixed the <code>nveVni</code> discovery error <code>Unexpected section vni</code>.</li>
+<li>Cisco NX-OS fixes:<ul>
+<li>Fixed the BGP summary discovery error <code>IPv6 address "0"</code> and the <code>Missing BGP summary info</code> error.</li>
+<li>Fixed the <code>nveVni</code> discovery error <code>Unexpected section vni</code>.</li>
+</ul>
+</li>
 <li>Fixed Fortinet FortiSwitchOS 7.4.9 discovery failing at <code>pty-req</code> with <code>Unable to request a pseudo-terminal</code>.</li>
 <li>Fixed Fortinet FortiGate zone membership not being parsed (<code>zoneFw.interfaces</code> was <code>any</code>), which caused zone-based rules to never match.</li>
 <li>Fixed Huawei VRP routing table parsing of the VXLAN next hop, which was parsed as interface <code>VXLAN</code> instead of <code>vni</code> and <code>vtepIp</code>.</li>
@@ -18125,7 +18139,7 @@ for details.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 17, 2026 15:57:12 UTC">December 17, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 10:40:35 UTC">December 18, 2026</span>
   </span>
 
     
